@@ -250,7 +250,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     10 Reunions Milestone Carousel
+     9 Reunions Milestone Carousel (Onam Gatherings 2017-2025)
      ========================================================================== */
   function initReunionsCarousel() {
     const track = document.getElementById('reunionsTrack');
@@ -359,7 +359,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const select = document.getElementById('reunionSelect');
     if (select) {
       select.innerHTML = `
-        <option value="all">All Reunions (1-10)</option>
+        <option value="all">All Reunions (1-9)</option>
         ${REUNIONS_DATA.map(r => `<option value="${r.id}">${r.edition}${getOrdinalSuffix(r.edition)} Reunion (${r.year}) - ${r.title_ml}</option>`).join('')}
       `;
       select.addEventListener('change', (e) => {
@@ -888,7 +888,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ==========================================================================
      Client-Side Photo Upload Modal (50+ Images Capacity)
-     ========================================================================= */
+     ========================================================================== */
   function initUploadModal() {
     const modal = document.getElementById('uploadModal');
     const openBtns = document.querySelectorAll('.btn-open-upload-modal');
@@ -1139,7 +1139,7 @@ document.addEventListener('DOMContentLoaded', () => {
     shareBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        const msg = encodeURIComponent(`*മഷിത്തണ്ട് (Mashithandu) - GMHHS പൂങ്കുന്നം 1991 ബാച്ച്*\nനമ്മുടെ പത്താം ക്ലാസ്സ് ഓർമ്മകളും കഴിഞ്ഞ 10 സംഗമങ്ങളിലെ 50-ലധികം ചിത്രങ്ങളും ഇവിടെ കാണാം!\n\nനമ്മുടെ വെബ്സൈറ്റ് സന്ദർശിക്കൂ, പഴയ ഓർമ്മകൾ പങ്കുവെക്കൂ!`);
+        const msg = encodeURIComponent(`*മഷിത്തണ്ട് (Mashithandu) - GMHHS പൂങ്കുന്നം 1991 ബാച്ച്*\nനമ്മുടെ പത്താം ക്ലാസ്സ് ഓർമ്മകളും 2017 മുതൽ നടന്ന 9 ഓണാഘോഷ സംഗമങ്ങളിലെ 50-ലധികം ചിത്രങ്ങളും ഇവിടെ കാണാം!\n\nനമ്മുടെ വെബ്സൈറ്റ് സന്ദർശിക്കൂ, പഴയ ഓർമ്മകൾ പങ്കുവെക്കൂ!`);
         window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
       });
     });
