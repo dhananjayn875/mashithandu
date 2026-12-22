@@ -1,924 +1,79 @@
-// Gallery Data for Mashithandu - GMHHS Punkunnam 1991 SSLC Batch (Class 10)
-// Over 55+ structured photos covering 9 Onam reunions (2017-2025), 1991 vintage school memories, teachers, and campus.
+// Gallery, Reunion, Teacher Tribute, and Memory Wall Data for Mashithandu
+// GMHHS Punkunnam 1991 SSLC Batch (Class 10)
+// Backed by 1,251 deduplicated real photos in window.MEDIA_MANIFEST (2023–2024 Onam Reunions)
 
 const REUNIONS_DATA = [
   {
-    id: "r1",
-    edition: 1,
-    year: 2017,
-    title_ml: "ആദ്യ ഓണസംഗമം: ഒത്തുചേരൽ",
-    title_en: "1st Onam Reunion: The Homecoming",
-    theme: "26 വർഷങ്ങൾക്ക് ശേഷം പൂങ്കുന്നം മുറ്റത്തെ ആദ്യ ഓണാഘോഷം",
-    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് ഓഡിറ്റോറിയം, പൂങ്കുന്നം",
-    venue_en: "GMHHS School Auditorium, Punkunnam",
-    date: "02 September 2017",
-    attendees: "45 Batchmates",
-    highlights: "ആദ്യ അത്തപ്പൂക്കളം, ഓണസദ്യ, പഴയ സ്കൂൾ വരാന്തകളിലെ നടത്തം, ആദ്യ ഗ്രൂപ്പ് ഫോട്ടോ",
-    cover: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "r2",
-    edition: 2,
-    year: 2018,
-    title_ml: "ഓർമ്മക്കൂട്ട് ഓണാഘോഷം",
-    title_en: "2nd Onam Reunion: Ormakoottu",
-    theme: "കടലോരത്തെ ഓണസ്സന്ധ്യയും പഴയ കളിചിരികളും",
-    venue_ml: "സ്നേഹതീരം ബീച്ച് റിസോർട്ട്, തൃശ്ശൂർ",
-    venue_en: "Snehatheeram Beach Resort, Thrissur",
-    date: "25 August 2018",
-    attendees: "50 Batchmates",
-    highlights: "കസവ് മുണ്ടും സാരിയും അണിഞ്ഞ ഒത്തുചേരൽ, കടൽക്കാറ്റിൽ പാട്ടുകൾ, പഴയ ഓർമ്മകൾ",
-    cover: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "r3",
-    edition: 3,
-    year: 2019,
-    title_ml: "തിരുവോണപ്പുലരി: കൂടെ",
-    title_en: "3rd Onam Reunion: Koode (By the Nila)",
-    theme: "നിളയുടെ തീരത്ത് ഒരു ഓണപ്പകൽ മുഴുവൻ",
-    venue_ml: "ദി റിവർ റിട്രീറ്റ്, ചെറുതുരുത്തി, ഭാരതപ്പുഴ",
-    venue_en: "The River Retreat, Cheruthuruthy, Bharathapuzha",
-    date: "08 September 2019",
-    attendees: "58 Batchmates & Teachers",
-    highlights: "ഗുരുവന്ദനം, വാഴയിലയിലെ വിഭവസമൃദ്ധമായ ഓണസദ്യ, ഓണപ്പാട്ടുകൾ, അന്താക്ഷരി",
-    cover: "https://images.unsplash.com/photo-1543807535-eceef0bc6599?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "r4",
-    edition: 4,
-    year: 2020,
-    title_ml: "ലോക്ഡൗൺ കാലത്തെ ആഗോള ഓണസംഗമം",
-    title_en: "4th Onam Reunion: Global Virtual Onam",
-    theme: "ലോകം നിശ്ചലമായപ്പോൾ മനസ്സ് തുറന്ന ഓൺലൈൻ ഓണാഘോഷം",
-    venue_ml: "ഗൂഗിൾ മീറ്റ് & സൂം (ഗൾഫ്, യുകെ, അമേരിക്ക, കേരളം)",
-    venue_en: "Virtual Onam Sangamam (Global Batch Connection)",
-    date: "30 August 2020",
-    attendees: "74 Batchmates Worldwide",
-    highlights: "ദൂരങ്ങൾ മാഞ്ഞ ഓണദിനം, പ്രവാസികളുടെ ഓർമ്മക്കണ്ണീർ, വിർച്വൽ ഓണപ്പാട്ടുകൾ",
-    cover: "https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "r5",
-    edition: 5,
-    year: 2021,
-    title_ml: "30-ാം വസന്തം: മുപ്പതാണ്ട് ഓണസംഗമം",
-    title_en: "5th Onam Reunion: 30 Years Pearl Milestone",
-    theme: "1991-2021: മുപ്പതാണ്ടിന്റെ മായാത്ത സൗഹൃദവും ഓണപ്പൊലിമയും",
-    venue_ml: "ശോഭ സിറ്റി മാൾ ബാങ്ക്വറ്റ് ഹാൾ, പുഴയ്ക്കൽ, തൃശ്ശൂർ",
-    venue_en: "Sobha City Banquet, Puzhakkal, Thrissur",
-    date: "22 August 2021",
-    attendees: "62 Batchmates",
-    highlights: "മുത്തുവിളക്ക് തെളിയിക്കൽ, വിരമിച്ച ഗുരുനാഥന്മാർക്കുള്ള ആദരം, ഓണസദ്യയും കേക്കും",
-    cover: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "r6",
-    edition: 6,
-    year: 2022,
-    title_ml: "പൂങ്കുന്നം പൂക്കളം: സ്കൂൾ കാമ്പസ് ഓണം",
-    title_en: "6th Onam Reunion: Punkunnam Pookkalam",
-    theme: "സ്വന്തം സ്കൂൾ മുറ്റത്ത് വീണ്ടുമൊരു ഓണാഘോഷം",
-    venue_ml: "പൂങ്കുന്നം ഹൈസ്കൂൾ കാമ്പസ് & ഓഡിറ്റോറിയം",
-    venue_en: "Punkunnam School Campus & Hall",
-    date: "04 September 2022",
-    attendees: "64 Batchmates",
-    highlights: "വലിയ അത്തപ്പൂക്കളം ഒരുക്കൽ, വടംവലി, കസേരകളി, ഉച്ചയ്ക്ക് നാടൻ സദ്യ",
-    cover: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
+    id: "r8",
+    edition: 8,
+    year: 2024,
+    title_ml: "8-ാം ഓണസംഗമം: ചിങ്ങനിലാവ് 2024",
+    title_en: "8th Onam Reunion: Chinganilavu 2024",
+    theme: "ചിങ്ങനിലാവിന്റെ കുളിരിൽ പൂങ്കുന്നം 1991 ബാച്ചിന്റെ സ്നേഹസംഗമം",
+    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
+    venue_en: "GMHHS Punkunnam, Thrissur",
+    date: "22 September 2024",
+    attendees: "1991 SSLC Batch & Family",
+    highlights: "ചിങ്ങനിലാവ് 2024 ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ, കലാപരിപാടികൾ, പഴയ സ്കൂൾ മുറ്റത്തെ ഒത്തുചേരൽ",
+    count: 1097,
+    coverKey: "2024/15x8-chinganilavu-2024.webp"
   },
   {
     id: "r7",
     edition: 7,
     year: 2023,
-    title_ml: "സൗഹൃദ സാഗരം: ഇക്കോ ഓണയാത്ര",
-    title_en: "7th Onam Reunion: Rainforest Retreat",
-    theme: "കാടിന്റെ കുളിരും ഓണക്കാലത്തിന്റെ സംഗീതവും",
-    venue_ml: "അതിരപ്പിള്ളി & വാഴച്ചാൽ ഇക്കോ റിസോർട്ട്",
-    venue_en: "Athirappilly & Vazhachal Eco Retreat",
-    date: "27 August 2023",
-    attendees: "60 Batchmates",
-    highlights: "പ്രകൃതിഭംഗിയിൽ ട്രെക്കിംഗ്, ഓണസദ്യ, പഴയ ഫോട്ടോഷൂട്ട് റീക്രിയേഷൻ, ക്യാമ്പ് ഫയർ",
-    cover: "https://images.unsplash.com/photo-1506869640319-fe1a24fd76dc?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "r8",
-    edition: 8,
-    year: 2024,
-    title_ml: "കസവ് വസന്തം: സ്മൃതിസന്ധ്യ",
-    title_en: "8th Onam Reunion: Kasavu Vasantham",
-    theme: "സാംസ്കാരിക നഗരിയിൽ സൗഹൃദത്തിന്റെ ഓണോത്സവം",
-    venue_ml: "തൃശ്ശൂർ ടൗൺ ഹാൾ",
-    venue_en: "Thrissur Town Hall",
-    date: "14 September 2024",
-    attendees: "68 Batchmates",
-    highlights: "തിരുവാതിരക്കളി, നാടൻ പാട്ടുകൾ, ഓണക്കോടി കൈമാറ്റം, വിഭവസമൃദ്ധമായ സദ്യ",
-    cover: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: "r9",
-    edition: 9,
-    year: 2025,
-    title_ml: "മഷിത്തണ്ട് നവമി ഓണ മഹാസംഗമം",
-    title_en: "9th Onam Reunion: Mashithandu Grand Onam",
-    theme: "ഒമ്പത് ഓണാഘോഷ സംഗമങ്ങളുടെ നിറപൊലിമ - ഗ്രാൻഡ് മീറ്റ്",
-    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് പുതിയ കാമ്പസ് ഓഡിറ്റോറിയം, പൂങ്കുന്നം",
-    venue_en: "GMHHS New Campus Auditorium, Punkunnam",
-    date: "07 September 2025",
-    attendees: "78 Batchmates & Family",
-    highlights: "സ്കൂളിന് 'മഷിത്തണ്ട് ഡിജിറ്റൽ ലൈബ്രറി' സമർപ്പണം, മഹാ ഓണസദ്യ, 9-ാം സംഗമ ആഘോഷം",
-    cover: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=800&q=80"
+    title_ml: "7-ാം ഓണസംഗമം: മ്മടെ ഓണം 2023",
+    title_en: "7th Onam Reunion: Mmade Onam 2023",
+    theme: "മാതൃവിദ്യാലയത്തിന്റെ മുറ്റത്ത് മ്മടെ സ്വന്തം ഓണാഘോഷം",
+    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
+    venue_en: "GMHHS Punkunnam, Thrissur",
+    date: "10 September 2023",
+    attendees: "1991 SSLC Batch & Teachers",
+    highlights: "ഗുരുവന്ദനം, നിലവിളക്ക് തെളിയിക്കൽ, മ്മടെ ഓണം 2023 മെഗാ ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ",
+    count: 154,
+    coverKey: "2023/15x8-mmade-onam-2023.webp"
   }
 ];
 
 const TEACHERS_DATA = [
   {
-    name_ml: "ശ്രീ. കെ. രാമൻ മാസ്റ്റർ",
-    name_en: "K. Raman Master",
-    role_ml: "പ്രധാനാധ്യാപകൻ & കണക്ക് അധ്യാപകൻ (1989-1991)",
-    role_en: "Headmaster & Mathematics",
-    quote_ml: "കണക്കിലെ തെറ്റുകൾ മായ്ക്കാൻ മഷിത്തണ്ടുണ്ടാവും, ജീവിതത്തിലെ സൗഹൃദങ്ങൾ ഒരിക്കലും മായ്ക്കാൻ ശ്രമിക്കരുത്.",
-    photo: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=600&q=80"
+    id: "t1",
+    name_ml: "ഗുരുവന്ദനം — ദീപം തെളിയിക്കൽ",
+    name_en: "Guru Vandhanam — Ceremonial Lamp Lighting",
+    role_ml: "മ്മടെ ഓണം 2023 • വേദി ഉദ്ഘാടനം",
+    role_en: "Mmade Onam 2023 • Stage Inauguration",
+    quote_ml: "അക്ഷരവെളിച്ചം പകർന്ന പ്രിയ ഗുരുനാഥന്മാർക്കൊപ്പം പൂങ്കുന്നം സ്കൂൾ വേദിയിൽ ദീപം തെളിയിച്ച ധന്യനിമിഷം.",
+    imageKey: "2023/mg-0431.webp"
   },
   {
-    name_ml: "ശ്രീമതി. സരസ്വതി ടീച്ചർ",
-    name_en: "Saraswathy Teacher",
-    role_ml: "മലയാളം സാഹിത്യം",
-    role_en: "Malayalam Literature",
-    quote_ml: "എന്റെ കുട്ടികൾ വളർന്ന് വലുതായപ്പോഴും, അവരുടെ ഉള്ളിൽ പൂങ്കുന്നത്തിന്റെ നന്മ എന്നും തുളുമ്പി നിൽക്കുന്നു.",
-    photo: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80"
+    id: "t2",
+    name_ml: "ഗുരുനാഥന്മാർക്കൊപ്പം സ്നേഹസംഗമം",
+    name_en: "Batchmates & Teachers Official Gathering",
+    role_ml: "മ്മടെ ഓണം 2023 • ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
+    role_en: "Mmade Onam 2023 • GMHHS Punkunnam",
+    quote_ml: "വർഷങ്ങൾക്കിപ്പുറവും അധ്യാപകരുടെ അനുഗ്രഹവും സ്നേഹവും ഏറ്റുവാങ്ങി 1991 ബാച്ച് ഒന്നിച്ചപ്പോൾ.",
+    imageKey: "2023/15x8-mmade-onam-2023.webp"
   },
   {
-    name_ml: "ശ്രീ. ജോസഫ് മാത്യു സാർ",
-    name_en: "Joseph Mathew Sir",
-    role_ml: "ശാസ്ത്രം & ഫിസിക്സ്",
-    role_en: "Science & Physics",
-    quote_ml: "ലാബിലെ ടെസ്റ്റ് ട്യൂബുകൾ പൊട്ടിച്ച ആ പഴയ കുസൃതിക്കൂട്ടം ഇന്ന് സമൂഹത്തിന് വെളിച്ചം വീശുന്നതിൽ അഭിമാനം.",
-    photo: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80"
-  },
-  {
-    name_ml: "ശ്രീ. വേണുഗോപാലൻ നായർ (പി.ടി സാർ)",
-    name_en: "Venugopalan Nair (PT Sir)",
-    role_ml: "കായിക അധ്യാപകൻ (Physical Education)",
-    role_en: "Physical Education Master",
-    quote_ml: "ഗ്രൗണ്ടിൽ വീണാൽ എഴുന്നേൽക്കാൻ പഠിച്ചവരാണ് 1991 ബാച്ച്. നിങ്ങളുടെ മനക്കരുത്ത് എന്നും ജയിക്കും!",
-    photo: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80"
+    id: "t3",
+    name_ml: "ഗുരുവന്ദന വേദിയിലെ ഓർമ്മകൾ",
+    name_en: "Teachers Tribute & Blessings on Stage",
+    role_ml: "മ്മടെ ഓണം 2023 • ആദരവ് സമ്മേളനം",
+    role_en: "Mmade Onam 2023 • Felicitation Ceremony",
+    quote_ml: "പഠിപ്പിച്ച പാഠങ്ങൾക്കപ്പുറം ജീവിതമൂല്യങ്ങൾ പകർന്നുനൽകിയ പ്രിയ അധ്യാപകർക്ക് ശിഷ്യരുടെ ആദരം.",
+    imageKey: "2023/mg-0362.webp"
   }
 ];
 
-// 56 carefully curated photos spanning all 9 Onam reunions, 1991 vintage days, teachers, and campus
-const GALLERY_DATA = [
-  // --- 9th Onam Reunion (2025) ---
-  {
-    id: 1,
-    title_ml: "9-ാം ഓണസംഗമം - ആഘോഷ കേക്ക് മുറിക്കൽ",
-    title_en: "9th Onam Reunion Cake Cutting (2025)",
-    reunion: "r9",
-    reunion_name_ml: "9-ാം ഓണസംഗമം: മഷിത്തണ്ട് ഓണപ്പൊലിമ",
-    year: 2025,
-    category: "reunion",
-    venue_ml: "പൂങ്കുന്നം സ്കൂൾ ഓഡിറ്റോറിയം",
-    desc_ml: "ഒമ്പത് വർഷത്തെ മനോഹരമായ ഓണാഘോഷ സംഗമങ്ങളുടെ ഓർമ്മ പുതുക്കി ഒന്നിച്ചപ്പോൾ.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 2,
-    title_ml: "ഡിജിറ്റൽ ലൈബ്രറി സമർപ്പണം",
-    title_en: "School Digital Library Dedication",
-    reunion: "r9",
-    reunion_name_ml: "9-ാം ഓണസംഗമം: മഷിത്തണ്ട് ഓണപ്പൊലിമ",
-    year: 2025,
-    category: "campus",
-    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് ലൈബ്രറി ഹാൾ",
-    desc_ml: "1991 ബാച്ചിന്റെ വകയായി വിദ്യാലയത്തിന് സമർപ്പിച്ച 'മഷിത്തണ്ട് ഡിജിറ്റൽ പഠന കേന്ദ്രം'.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 3,
-    title_ml: "പഴയ ബെഞ്ചിൽ വീണ്ടും പത്താം ക്ലാസ്സുകാരായി",
-    title_en: "Back on the 10th Standard Wooden Benches",
-    reunion: "r9",
-    reunion_name_ml: "9-ാം ഓണസംഗമം: മഷിത്തണ്ട് ഓണപ്പൊലിമ",
-    year: 2025,
-    category: "candid",
-    venue_ml: "പത്താം ക്ലാസ്സ് റൂം B",
-    desc_ml: "34 വർഷങ്ങൾക്ക് ശേഷം അതേ ബെഞ്ചിലിരുന്ന് ചിരിച്ചപ്പോൾ പ്രായം വഴിമാറി നിന്നു.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 4,
-    title_ml: "കസവ് സാരിയിലെ സ്നേഹച്ചിരി",
-    title_en: "Girls of 1991 Onam Reunion Glow",
-    reunion: "r9",
-    reunion_name_ml: "9-ാം ഓണസംഗമം: മഷിത്തണ്ട് ഓണപ്പൊലിമ",
-    year: 2025,
-    category: "reunion",
-    venue_ml: "പൂങ്കുന്നം സ്കൂൾ വരാന്ത",
-    desc_ml: "പഴയ കഥകളും പൊട്ടിച്ചിരികളും നിറഞ്ഞുനിന്ന പെൺകൂട്ടായ്മയുടെ അപൂർവ്വ ഓണനിമിഷം.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1543807535-eceef0bc6599?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 5,
-    title_ml: "2025 നവമി ഓണം മെഗാ ഗ്രൂപ്പ് ഫോട്ടോ",
-    title_en: "Grand 9th Onam Reunion Mega Group Photo (2025)",
-    reunion: "r9",
-    reunion_name_ml: "9-ാം ഓണസംഗമം: മഷിത്തണ്ട് ഓണപ്പൊലിമ",
-    year: 2025,
-    category: "reunion",
-    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് സ്കൂൾ മുറ്റം",
-    desc_ml: "78 സുഹൃത്തുക്കൾ ഒന്നിച്ചു ചേർന്ന ചരിത്രപരമായ 9-ാം ഓണസംഗമ ഗ്രൂപ്പ് ചിത്രം.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1000&q=80"
-  },
+const REUNION_TITLE_MAP = REUNIONS_DATA.reduce((acc, r) => {
+  acc[r.id] = r.title_ml;
+  return acc;
+}, {});
 
-  // --- 7th Onam Reunion (2023) ---
-  {
-    id: 6,
-    title_ml: "അതിരപ്പിള്ളി വെള്ളച്ചാട്ടത്തിന്റെ പശ്ചാത്തലത്തിൽ",
-    title_en: "Athirappilly Waterfalls Onam Trip (2023)",
-    reunion: "r7",
-    reunion_name_ml: "7-ാം ഓണസംഗമം: സൗഹൃദ സാഗരം",
-    year: 2023,
-    category: "reunion",
-    venue_ml: "അതിരപ്പിള്ളി, തൃശ്ശൂർ",
-    desc_ml: "ഓണക്കാലത്തെ കുളിരും കാടിന്റെ ഭംഗിയും ഒപ്പിയെടുത്ത അതിരപ്പിള്ളി ഇക്കോ ട്രിപ്പ്.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1506869640319-fe1a24fd76dc?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 7,
-    title_ml: "ക്യാമ്പ് ഫയറും പഴയ സിനിമാപ്പാട്ടുകളും",
-    title_en: "Campfire Melodies & Nostalgic Songs",
-    reunion: "r7",
-    reunion_name_ml: "7-ാം ഓണസംഗമം: സൗഹൃദ സാഗരം",
-    year: 2023,
-    category: "candid",
-    venue_ml: "വാഴച്ചാൽ ഇക്കോ റിസോർട്ട് പുൽത്തകിടി",
-    desc_ml: "തീനാളങ്ങൾക്ക് ചുറ്റുമിരുന്ന് 90-കളിലെ മോഹൻലാൽ-മമ്മൂട്ടി പാട്ടുകൾ പാടിയ രാത്രി.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 8,
-    title_ml: "വാഴച്ചാൽ വനപാതയിലെ നടത്തം",
-    title_en: "Walking the Misty Forest Trails",
-    reunion: "r7",
-    reunion_name_ml: "7-ാം ഓണസംഗമം: സൗഹൃദ സാഗരം",
-    year: 2023,
-    category: "reunion",
-    venue_ml: "വാഴച്ചാൽ വനം",
-    desc_ml: "കൈകോർത്തുപിടിച്ച സൗഹൃദത്തിന്റെ വനയാത്ര.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 9,
-    title_ml: "സുഹൃത്തുക്കളുടെ ഓണസദ്യ വർത്തമാനങ്ങൾ",
-    title_en: "Lively Onam Sadya Table Conversations",
-    reunion: "r7",
-    reunion_name_ml: "7-ാം ഓണസംഗമം: സൗഹൃദ സാഗരം",
-    year: 2023,
-    category: "candid",
-    venue_ml: "റിസോർട്ട് ഡൈനിംഗ് ഹാൾ",
-    desc_ml: "പഴയ സ്കൂൾ ടിഫിൻ ബോക്സ് ഷെയറിംഗിന്റെ ഓർമ്മകൾ വീണ്ടും പൂത്തപ്പോൾ.",
-    aspect: "square",
-    image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80"
-  },
-
-  // --- 5th Onam Reunion (2021) ---
-  {
-    id: 10,
-    title_ml: "30-ാം വാർഷിക തിരിതെളിയിക്കൽ",
-    title_en: "30 Years Milestone Lamp Lighting (2021)",
-    reunion: "r5",
-    reunion_name_ml: "5-ാം ഓണസംഗമം: 30-ാം വസന്തം",
-    year: 2021,
-    category: "reunion",
-    venue_ml: "ശോഭ സിറ്റി മാൾ ബാങ്ക്വറ്റ് ഹാൾ",
-    desc_ml: "മുപ്പതാണ്ടിന്റെ സൗഹൃദ ദീപം തെളിയിച്ചപ്പോൾ നിറമിഴികളോടെ കൂട്ടുകാർ.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 11,
-    title_ml: "30 ഇയേഴ്സ് പേൾ ജൂബിലി കേക്ക്",
-    title_en: "Pearl Jubilee Celebratory Cake",
-    reunion: "r5",
-    reunion_name_ml: "5-ാം ഓണസംഗമം: 30-ാം വസന്തം",
-    year: 2021,
-    category: "reunion",
-    venue_ml: "ശോഭ സിറ്റി, പുഴയ്ക്കൽ",
-    desc_ml: "1991 - 2021 മൂന്ന് പതിറ്റാണ്ട് ഓണക്കാലത്ത് ആഘോഷിച്ച നിമിഷം.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 12,
-    title_ml: "കുടുംബസമേതം ഒന്നിച്ച ഓണസ്സന്ധ്യ",
-    title_en: "Friends with Families (2021)",
-    reunion: "r5",
-    reunion_name_ml: "5-ാം ഓണസംഗമം: 30-ാം വസന്തം",
-    year: 2021,
-    category: "reunion",
-    venue_ml: "ശോഭ സിറ്റി ലോൺസ്",
-    desc_ml: "മക്കളും ജീവിതപങ്കാളികളും കൂടി പങ്കുചേർന്ന മനോഹരമായ കുടുംബ കൂട്ടായ്മ.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 13,
-    title_ml: "പഴയ ഗാനങ്ങളുടെ അന്താക്ഷരി മത്സരം",
-    title_en: "Anthakshari Retro Sing-along",
-    reunion: "r5",
-    reunion_name_ml: "5-ാം ഓണസംഗമം: 30-ാം വസന്തം",
-    year: 2021,
-    category: "candid",
-    venue_ml: "ബാങ്ക്വറ്റ് സ്റ്റേജ്",
-    desc_ml: "ടീം A യും ടീം B യും തമ്മിൽ വാശിയേറിയ 90-സ് പാട്ടുകളുടെ പോരാട്ടം.",
-    aspect: "square",
-    image: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=800&q=80"
-  },
-
-  // --- 4th Onam Reunion (2020) Virtual ---
-  {
-    id: 14,
-    title_ml: "ലോക്ഡൗണിലെ ഗ്ലോബൽ വിർച്വൽ ഓണം",
-    title_en: "Global Virtual Onam Grid (2020)",
-    reunion: "r4",
-    reunion_name_ml: "4-ാം ഓണസംഗമം: ആഗോള ഓണസംഗമം",
-    year: 2020,
-    category: "reunion",
-    venue_ml: "ഡിജിറ്റൽ സംഗമം (സൂം & ഗൂഗിൾ മീറ്റ്)",
-    desc_ml: "കോവിഡ് കാലത്ത് ദുബായ്, ലണ്ടൻ, ന്യൂയോർക്ക്, ബാംഗ്ലൂർ സുഹൃത്തുക്കൾ ഒന്നിച്ച 4 മണിക്കൂർ ഓണസംഗമം.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1588196749597-9ff075ee6b5b?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 15,
-    title_ml: "പ്രവാസികളുടെ കണ്ണ് നിറഞ്ഞ ഓണ നിമിഷങ്ങൾ",
-    title_en: "Emotional Onam Moments from NRI Friends",
-    reunion: "r4",
-    reunion_name_ml: "4-ാം ഓണസംഗമം: ആഗോള ഓണസംഗമം",
-    year: 2020,
-    category: "candid",
-    venue_ml: "ഓൺലൈൻ സംഭാഷണം",
-    desc_ml: "നാട്ടിലേക്ക് വരാൻ കൊതിച്ച് പ്രവാസി കൂട്ടുകാർ നാടിന്റെ ഓണോർമ്മകൾ പങ്കുവെച്ചപ്പോൾ.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1577563908411-5077b6dc7624?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 16,
-    title_ml: "ഓൺലൈൻ ഓണപ്പാട്ടും ഗിത്താറും",
-    title_en: "Virtual Acoustic Onam Session",
-    reunion: "r4",
-    reunion_name_ml: "4-ാം ഓണസംഗമം: ആഗോള ഓണസംഗമം",
-    year: 2020,
-    category: "candid",
-    venue_ml: "വെർച്വൽ പ്ലാറ്റ്‌ഫോം",
-    desc_ml: "സ്ക്രീനുകൾക്ക് അപ്പുറത്തു നിന്നും ഒഴുകിയെത്തിയ പഴയ പൂങ്കുന്നം പാട്ടുകൾ.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?auto=format&fit=crop&w=1000&q=80"
-  },
-
-  // --- 3rd Onam Reunion (2019) ---
-  {
-    id: 17,
-    title_ml: "ഭാരതപ്പുഴയുടെ തീരത്തെ ഓണസ്സായാഹ്ന നടത്തം",
-    title_en: "Cheruthuruthy Bharathapuzha Stroll (2019)",
-    reunion: "r3",
-    reunion_name_ml: "3-ാം ഓണസംഗമം: തിരുവോണപ്പുലരി",
-    year: 2019,
-    category: "reunion",
-    venue_ml: "ദി റിവർ റിട്രീറ്റ്, ചെറുതുരുത്തി",
-    desc_ml: "നിളയുടെ മണൽപ്പരപ്പിലൂടെ കാറ്റേറ്റ് കൈകോർത്തു നടന്ന അവിസ്മരണീയ ഓണ നിമിഷങ്ങൾ.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 18,
-    title_ml: "റിവർ റിട്രീറ്റ് പരമ്പരാഗത ഓണസദ്യ",
-    title_en: "Traditional Kerala Onam Sadhya Feast",
-    reunion: "r3",
-    reunion_name_ml: "3-ാം ഓണസംഗമം: തിരുവോണപ്പുലരി",
-    year: 2019,
-    category: "candid",
-    venue_ml: "റിവർ റിട്രീറ്റ് ഹെറിറ്റേജ് ഹാൾ",
-    desc_ml: "വാഴയിലയിൽ വിളമ്പിയ തുമ്പപ്പൂ ചോറും പായസവും ഒരുമിച്ചിരുന്ന് ആസ്വദിച്ചപ്പോൾ.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 19,
-    title_ml: "പഴയ കഥാപ്രസംഗ കലാകാരൻ വീണ്ടും സ്റ്റേജിൽ",
-    title_en: "Old School Kathaprasangam Performed",
-    reunion: "r3",
-    reunion_name_ml: "3-ാം ഓണസംഗമം: തിരുവോണപ്പുലരി",
-    year: 2019,
-    category: "candid",
-    venue_ml: "ചെറുതുരുത്തി വേദി",
-    desc_ml: "1990-ൽ യുവജനോത്സവത്തിൽ സമ്മാനം നേടിയ അതേ കഥാപ്രസംഗം വീണ്ടും അവതരിപ്പിച്ചപ്പോൾ.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1465847899084-d164df4dedc6?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 20,
-    title_ml: "ഗുരുവന്ദനം - രാമൻ മാസ്റ്ററെ ആദരിക്കുന്നു",
-    title_en: "Honoring Headmaster Raman Master (2019)",
-    reunion: "r3",
-    reunion_name_ml: "3-ാം ഓണസംഗമം: തിരുവോണപ്പുലരി",
-    year: 2019,
-    category: "teachers",
-    venue_ml: "ചെറുതുരുത്തി റിസോർട്ട് വേദി",
-    desc_ml: "പഴയ പ്രധാനാധ്യാപകന് ഓണക്കോടിയും പൊന്നാടയും അണിയിച്ച് അനുഗ്രഹം തേടിയ ശിഷ്യർ.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 21,
-    title_ml: "സരസ്വതി ടീച്ചറുടെ ഓണസന്ദേശം",
-    title_en: "Saraswathy Teacher's Moving Address",
-    reunion: "r3",
-    reunion_name_ml: "3-ാം ഓണസംഗമം: തിരുവോണപ്പുലരി",
-    year: 2019,
-    category: "teachers",
-    venue_ml: "ചെറുതുരുത്തി വേദി",
-    desc_ml: "മലയാള ഭാഷയുടെ മധുരവും സ്നേഹവും നിറഞ്ഞ അധ്യാപികയുടെ അനുഗ്രഹ വാക്കുകൾ.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80"
-  },
-
-  // --- 8th Onam Reunion (2024) ---
-  {
-    id: 22,
-    title_ml: "തൃശ്ശൂർ ടൗൺ ഹാളിലെ ഓണസ്മൃതിസന്ധ്യ",
-    title_en: "Thrissur Town Hall Onam Gathering (2024)",
-    reunion: "r8",
-    reunion_name_ml: "8-ാം ഓണസംഗമം: കസവ് വസന്തം",
-    year: 2024,
-    category: "reunion",
-    venue_ml: "തൃശ്ശൂർ ടൗൺ ഹാൾ",
-    desc_ml: "തൃശ്ശൂരിന്റെ ഹൃദയഭൂമിയിൽ പൂങ്കുന്നത്തിന്റെ ഓണോർമ്മകൾ പെയ്തിറങ്ങിയ സായാഹ്നം.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 23,
-    title_ml: "ഓണക്കാല നാടൻ പാട്ടുകളുടെ താളം",
-    title_en: "Traditional Folk Beats Session",
-    reunion: "r8",
-    reunion_name_ml: "8-ാം ഓണസംഗമം: കസവ് വസന്തം",
-    year: 2024,
-    category: "candid",
-    venue_ml: "ടൗൺ ഹാൾ മുറ്റം",
-    desc_ml: "തുടിയും താളവുമായി ഓണപ്പാട്ടുകൾ പാടി തിമിർത്ത നിമിഷങ്ങൾ.",
-    aspect: "square",
-    image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 24,
-    title_ml: "പഴയകാല സുഹൃത്തുക്കളുടെ സ്നേഹാലിംഗനം",
-    title_en: "Heartfelt Embraces after Decades",
-    reunion: "r8",
-    reunion_name_ml: "8-ാം ഓണസംഗമം: കസവ് വസന്തം",
-    year: 2024,
-    category: "candid",
-    venue_ml: "ടൗൺ ഹാൾ വരാന്ത",
-    desc_ml: "വർഷങ്ങൾക്ക് ശേഷം കണ്ടുമുട്ടിയപ്പോൾ കണ്ണുനിറഞ്ഞ് കെട്ടിപ്പിടിച്ച കൂട്ടുകാർ.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 25,
-    title_ml: "8-ാം ഓണസംഗമ ഉപഹാര വിതരണം",
-    title_en: "Memento Handover Ceremony",
-    reunion: "r8",
-    reunion_name_ml: "8-ാം ഓണസംഗമം: കസവ് വസന്തം",
-    year: 2024,
-    category: "reunion",
-    venue_ml: "ടൗൺ ഹാൾ പ്രധാന വേദി",
-    desc_ml: "എല്ലാ കൂട്ടുകാർക്കും മഷിത്തണ്ട് ആലേഖനം ചെയ്ത പ്രത്യേക ഉപഹാരം കൈമാറി.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 26,
-    title_ml: "കസവ് സാരിയും മുണ്ടും അണിഞ്ഞ കൂട്ടുകാർ",
-    title_en: "Traditional Kerala Onam Attire Celebration",
-    reunion: "r8",
-    reunion_name_ml: "8-ാം ഓണസംഗമം: കസവ് വസന്തം",
-    year: 2024,
-    category: "reunion",
-    venue_ml: "ടൗൺ ഹാൾ ഫോയർ",
-    desc_ml: "കേരള തനിമയിൽ കസവ് സാരിയിലും ജുബ്ബയിലും പ്രൗഢിയോടെ എത്തിയ ബാച്ച്മേറ്റ്സ്.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1609137144822-297d26427ee0?auto=format&fit=crop&w=1000&q=80"
-  },
-
-  // --- 6th Onam Reunion (2022) ---
-  {
-    id: 27,
-    title_ml: "പൂങ്കുന്നം സ്കൂൾ മുറ്റത്തെ അത്തപ്പൂക്കളം",
-    title_en: "Campus Pookkalam Gathering (2022)",
-    reunion: "r6",
-    reunion_name_ml: "6-ാം ഓണസംഗമം: പൂങ്കുന്നം പൂക്കളം",
-    year: 2022,
-    category: "campus",
-    venue_ml: "പൂങ്കുന്നം ഹൈസ്കൂൾ കാമ്പസ്",
-    desc_ml: "സ്കൂൾ മുറ്റത്ത് തുമ്പപ്പൂവും ചെത്തിപ്പൂവും ചേർത്ത് വലിയ പൂക്കളമൊരുക്കിയ ദിവസം.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 28,
-    title_ml: "ഓണക്കളികളും കുട്ടിക്കാല ഓർമ്മകളും",
-    title_en: "Onam Games & Childhood Joy",
-    reunion: "r6",
-    reunion_name_ml: "6-ാം ഓണസംഗമം: പൂങ്കുന്നം പൂക്കളം",
-    year: 2022,
-    category: "candid",
-    venue_ml: "സ്കൂൾ വരാന്തയുടെ മുറ്റം",
-    desc_ml: "മുതിർന്നവർ വീണ്ടും കുട്ടികളായി ഓണക്കളികളിൽ പങ്കെടുത്ത രസകരമായ നിമിഷം.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1508873696983-2df5293cb325?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 29,
-    title_ml: "ചൂടുള്ള പരിപ്പുവടയും കട്ടൻ ചായയും",
-    title_en: "Parippuvada & Black Tea Nostalgia",
-    reunion: "r6",
-    reunion_name_ml: "6-ാം ഓണസംഗമം: പൂങ്കുന്നം പൂക്കളം",
-    year: 2022,
-    category: "candid",
-    venue_ml: "സ്കൂൾ സൈക്കിൾ ഷെഡ് പന്തൽ",
-    desc_ml: "പഴയ സ്കൂൾ ഗേറ്റിനടുത്ത ചായക്കടയിലെ സ്വാദ് വീണ്ടും അനുഭവിച്ചറിഞ്ഞു.",
-    aspect: "square",
-    image: "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 30,
-    title_ml: "ഓണാഘോഷത്തോടനുബന്ധിച്ച സ്കൂൾ സന്ദർശനം",
-    title_en: "At the Iconic School Gate",
-    reunion: "r6",
-    reunion_name_ml: "6-ാം ഓണസംഗമം: പൂങ്കുന്നം പൂക്കളം",
-    year: 2022,
-    category: "campus",
-    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് പ്രധാന കവാടം",
-    desc_ml: "പഴയ ഓർമ്മകൾ പങ്കുവെച്ച് സ്കൂളിലേക്ക് ഒത്തുചേർന്ന വഴികൾ.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 31,
-    title_ml: "സ്മരണിക പ്രകാശനം - മഷിത്തണ്ട്",
-    title_en: "Mashithandu Souvenir Release",
-    reunion: "r6",
-    reunion_name_ml: "6-ാം ഓണസംഗമം: പൂങ്കുന്നം പൂക്കളം",
-    year: 2022,
-    category: "reunion",
-    venue_ml: "സ്കൂൾ ഓഡിറ്റോറിയം",
-    desc_ml: "പഴയ ചിത്രങ്ങളും ലേഖനങ്ങളും കോർത്തിണക്കിയ സ്മരണിക പുസ്തകം പുറത്തിറക്കി.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 32,
-    title_ml: "ഓണസദ്യ കഴിഞ്ഞ് പഴയ സൗഹൃദക്കൂട്ട്",
-    title_en: "Post-Sadya Campus Walk",
-    reunion: "r6",
-    reunion_name_ml: "6-ാം ഓണസംഗമം: പൂങ്കുന്നം പൂക്കളം",
-    year: 2022,
-    category: "reunion",
-    venue_ml: "പൂങ്കുന്നം സ്കൂൾ മുറ്റം",
-    desc_ml: "64 കൂട്ടുകാരുടെ മനസ്സ് നിറഞ്ഞ ഒരുമയുടെ ചിത്രം.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 33,
-    title_ml: "ഗ്രൗണ്ടിലെ വടംവലി മത്സരം",
-    title_en: "Onam Tug of War Match",
-    reunion: "r6",
-    reunion_name_ml: "6-ാം ഓണസംഗമം: പൂങ്കുന്നം പൂക്കളം",
-    year: 2022,
-    category: "candid",
-    venue_ml: "പൂങ്കുന്നം സ്കൂൾ ഗ്രൗണ്ട്",
-    desc_ml: "ആവേശം നിറഞ്ഞ വടംവലി മത്സരത്തിൽ ഒന്നിച്ച ബാച്ച്മേറ്റ്സ്.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1000&q=80"
-  },
-
-  // --- 2nd Onam Reunion (2018) ---
-  {
-    id: 34,
-    title_ml: "സ്നേഹതീരം കടൽത്തീരത്തെ ഓണക്കൂട്ടായ്മ",
-    title_en: "Snehatheeram Beach Onam Gathering (2018)",
-    reunion: "r2",
-    reunion_name_ml: "2-ാം ഓണസംഗമം: ഓർമ്മക്കൂട്ട്",
-    year: 2018,
-    category: "reunion",
-    venue_ml: "സ്നേഹതീരം ബീച്ച് റിസോർട്ട്",
-    desc_ml: "സൂര്യാസ്തമയത്തിന്റെ പൊൻവെളിച്ചത്തിൽ തിരമാലകളെ സാക്ഷിയാക്കി ഒത്തുചേർന്നു.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 35,
-    title_ml: "മണലിൽ തീർത്ത 'GMHHS 1991' അക്ഷരങ്ങൾ",
-    title_en: "Sand Art: GMHHS 1991 by the Shore",
-    reunion: "r2",
-    reunion_name_ml: "2-ാം ഓണസംഗമം: ഓർമ്മക്കൂട്ട്",
-    year: 2018,
-    category: "candid",
-    venue_ml: "സ്നേഹതീരം മണൽപ്പരപ്പ്",
-    desc_ml: "കടപ്പുറത്തെ വെളുത്ത മണലിൽ നമ്മുടെ വിദ്യാലയ നാമം കോറിയിട്ട കുട്ടിക്കളി.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1518495973542-4542c06a5843?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 36,
-    title_ml: "കടലോരത്തെ തമാശകളും ചിരിയും",
-    title_en: "Laughter by the Waves",
-    reunion: "r2",
-    reunion_name_ml: "2-ാം ഓണസംഗമം: ഓർമ്മക്കൂട്ട്",
-    year: 2018,
-    category: "candid",
-    venue_ml: "ബീച്ച് ബെഞ്ചുകൾ",
-    desc_ml: "പഴയ സ്കൂൾ ഇരട്ടപ്പേരുകൾ വിളിച്ച് പരസ്പരം കളിയാക്കി ചിരിച്ച ഉച്ചനേരം.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 37,
-    title_ml: "സന്ധ്യാ നേരത്തെ ഫോട്ടോഷൂട്ട്",
-    title_en: "Sunset Group Silhouette & Smiles",
-    reunion: "r2",
-    reunion_name_ml: "2-ാം ഓണസംഗമം: ഓർമ്മക്കൂട്ട്",
-    year: 2018,
-    category: "reunion",
-    venue_ml: "സ്നേഹതീരം ബീച്ച്",
-    desc_ml: "അസ്തമയ സൂര്യന്റെ സാന്നിധ്യത്തിൽ എല്ലാവരും ഒന്നിച്ചുള്ള ഓർമ്മച്ചിത്രം.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=80"
-  },
-
-  // --- 1st Onam Reunion (2017) ---
-  {
-    id: 38,
-    title_ml: "26 വർഷങ്ങൾക്ക് ശേഷം ആദ്യ ഓണക്കൂടിക്കാഴ്ച",
-    title_en: "First Onam Meeting after 26 Years (2017)",
-    reunion: "r1",
-    reunion_name_ml: "1-ാം ഓണസംഗമം: ഒത്തുചേരൽ",
-    year: 2017,
-    category: "reunion",
-    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് സ്കൂൾ മുറ്റം",
-    desc_ml: "1991-ൽ പടിയിറങ്ങിയ ശേഷം 2017-ലെ ഓണക്കാലത്ത് ആദ്യമായി എല്ലാവരും പരസ്പരം തിരിച്ചറിഞ്ഞ അത്ഭുത നിമിഷം.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 39,
-    title_ml: "പഴയ ക്ലാസ്സ് റൂം നമ്പറുകൾ പരതി നടന്നവർ",
-    title_en: "Exploring the Old Classroom Corridors",
-    reunion: "r1",
-    reunion_name_ml: "1-ാം ഓണസംഗമം: ഒത്തുചേരൽ",
-    year: 2017,
-    category: "campus",
-    venue_ml: "പൂങ്കുന്നം സ്കൂൾ പഴയ കെട്ടിടം",
-    desc_ml: "നമ്മൾ പഠിച്ച 10-ാം ക്ലാസ്സിന്റെ വാതിൽപ്പടി തൊട്ടുണർത്തിയ ഓർമ്മകൾ.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 40,
-    title_ml: "ചരിത്രപരമായ ആദ്യത്തെ സംഗമ ഗ്രൂപ്പ് ഫോട്ടോ",
-    title_en: "Historical First Onam Reunion Group Photo (2017)",
-    reunion: "r1",
-    reunion_name_ml: "1-ാം ഓണസംഗമം: ഒത്തുചേരൽ",
-    year: 2017,
-    category: "reunion",
-    venue_ml: "സ്കൂൾ കാമ്പസ് പ്രധാന പടവുകൾ",
-    desc_ml: "45 കൂട്ടുകാർ ഒത്തുചേർന്ന് 'മഷിത്തണ്ട്' എന്ന കൂട്ടായ്മക്ക് തുടക്കം കുറിച്ച ആ ശുഭദിനം.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1528605248644-14dd04022da1?auto=format&fit=crop&w=1000&q=80"
-  },
-
-  // --- Vintage 1991 & School Days ---
-  {
-    id: 41,
-    title_ml: "1991 പത്താം ക്ലാസ്സ് ഒറിജിനൽ ഗ്രൂപ്പ് ഫോട്ടോ",
-    title_en: "The Original 1991 Class 10 Batch Photo",
-    reunion: "vintage",
-    reunion_name_ml: "പത്താം ക്ലാസ്സ് (1991)",
-    year: 1991,
-    category: "vintage",
-    venue_ml: "പൂങ്കുന്നം സ്കൂൾ മൈതാനം",
-    desc_ml: "വെളുത്ത ഷർട്ടും നീല പാവാടയും/കാക്കി ട്രൗസറുമണിഞ്ഞ ആ നിഷ്കളങ്ക ബാല്യങ്ങൾ.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 42,
-    title_ml: "കല്ല് സ്ലേറ്റും മഷിത്തണ്ടും",
-    title_en: "Slate & Mashithandu - The Timeless Symbol",
-    reunion: "vintage",
-    reunion_name_ml: "പത്താം ക്ലാസ്സ് (1991)",
-    year: 1991,
-    category: "vintage",
-    venue_ml: "സ്കൂൾ വരാന്ത",
-    desc_ml: "സ്കൂൾ ചുവരിലെ മഷിത്തണ്ടു പറിച്ചു സ്ലേറ്റ് മായ്ച്ച ആ കുഞ്ഞു കൈകളുടെ ഓർമ്മ.",
-    aspect: "square",
-    image: "https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 43,
-    title_ml: "സ്കൂൾ വാർഷിക ദിനത്തിലെ നാടകം (1990)",
-    title_en: "Annual Day School Drama Performance (1990)",
-    reunion: "vintage",
-    reunion_name_ml: "പത്താം ക്ലാസ്സ് (1991)",
-    year: 1990,
-    category: "vintage",
-    venue_ml: "സ്കൂൾ ഓഡിറ്റോറിയം സ്റ്റേജ്",
-    desc_ml: "മേക്കപ്പും രാജാവിന്റെ കിരീടവുമണിഞ്ഞ് അരങ്ങിൽ തിളങ്ങിയ നമ്മുടെ കൂട്ടുകാർ.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1469488865564-c2de10f69f96?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 44,
-    title_ml: "പഴയ പൂങ്കുന്നം സൈക്കിൾ സ്റ്റാൻഡ്",
-    title_en: "The Nostalgic School Cycle Stand (1991)",
-    reunion: "vintage",
-    reunion_name_ml: "പത്താം ക്ലാസ്സ് (1991)",
-    year: 1991,
-    category: "vintage",
-    venue_ml: "സ്കൂളിന് പിൻവശം",
-    desc_ml: "ഹെർക്കുലീസ്, ബിഎസ്എ സൈക്കിളുകൾ നിരനിരയായി ചാരിവെച്ചിരുന്ന ആ തണലിടം.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 45,
-    title_ml: "പി.ടി പീരിയഡും ഫുട്ബോൾ ആവേശവും",
-    title_en: "PT Period & Playground Football Dust",
-    reunion: "vintage",
-    reunion_name_ml: "പത്താം ക്ലാസ്സ് (1991)",
-    year: 1991,
-    category: "vintage",
-    venue_ml: "പൂങ്കുന്നം സ്കൂൾ ഗ്രൗണ്ട്",
-    desc_ml: "മണി അടിച്ചാൽ ഗ്രൗണ്ടിലേക്ക് പായുന്ന ആ പഴയ ചെരിപ്പില്ലാത്ത കാലടികൾ.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1526232761682-d26e03ac148e?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 46,
-    title_ml: "എസ്.എസ്.എൽ.സി പരീക്ഷാ ഹാൾ (മാർച്ച് 1991)",
-    title_en: "SSLC Exam Hall Final Days (March 1991)",
-    reunion: "vintage",
-    reunion_name_ml: "പത്താം ക്ലാസ്സ് (1991)",
-    year: 1991,
-    category: "vintage",
-    venue_ml: "മെയിൻ ബ്ലോക്ക് ഹാൾ",
-    desc_ml: "ഹോൾടിക്കറ്റും മഷിപ്പേനയുമായി ടെൻഷനോടെ കാത്തിരുന്ന ആ പരീക്ഷാ രാവിലെകൾ.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=800&q=80"
-  },
-
-  // --- Campus & Punkunnam Landmarks ---
-  {
-    id: 47,
-    title_ml: "പൂങ്കുന്നം സ്കൂളിലെ നൂറ്റാണ്ട് പഴക്കമുള്ള ആൽമരം",
-    title_en: "The Century-Old Banyan Tree",
-    reunion: "campus",
-    reunion_name_ml: "സ്കൂൾ കാമ്പസ്",
-    year: 2024,
-    category: "campus",
-    venue_ml: "സ്കൂൾ കോമ്പൗണ്ട്",
-    desc_ml: "എത്രയെത്ര തലമുറകളുടെ കിന്നാരങ്ങൾ കേട്ടുനിന്ന നമ്മുടെ പ്രിയപ്പെട്ട ആൽത്തണൽ.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 48,
-    title_ml: "പഴയ സ്കൂൾ മണിയും മണിഗോപുരവും",
-    title_en: "The Iconic Brass Bell",
-    reunion: "campus",
-    reunion_name_ml: "സ്കൂൾ കാമ്പസ്",
-    year: 2024,
-    category: "campus",
-    venue_ml: "ഹെഡ്മാസ്റ്റർ ഓഫീസിന് മുന്നിൽ",
-    desc_ml: "ഇന്റർവെല്ലും ഉച്ചഭക്ഷണവും വിളിച്ചറിയിച്ച ആ പിച്ചള മണിയുടെ ഗാംഭീര്യം.",
-    aspect: "square",
-    image: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 49,
-    title_ml: "പൂങ്കുന്നം ശിവക്ഷേത്ര വഴികൾ",
-    title_en: "Streets near Punkunnam Shiva Temple",
-    reunion: "campus",
-    reunion_name_ml: "സ്കൂൾ കാമ്പസ്",
-    year: 2023,
-    category: "campus",
-    venue_ml: "ക്ഷേത്ര പരിസരം, പൂങ്കുന്നം",
-    desc_ml: "സ്കൂൾ വിട്ടു വരുമ്പോൾ കൂട്ടുകാരോടൊപ്പം പതിവായി നടന്നുപോയ ഇടവഴികൾ.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 50,
-    title_ml: "പൂങ്കുന്നം പഴയ റെയിൽവേ ഗേറ്റും ലെവൽക്രോസും",
-    title_en: "Nostalgic Punkunnam Railway Gate Crossing",
-    reunion: "campus",
-    reunion_name_ml: "സ്കൂൾ കാമ്പസ്",
-    year: 2022,
-    category: "campus",
-    venue_ml: "പൂങ്കുന്നം റെയിൽവേ സ്റ്റേഷൻ റോഡ്",
-    desc_ml: "തീവണ്ടി പോകുന്നതും നോക്കി സൈക്കിളിൽ കാത്തുനിന്ന ആ കൗമാര സായാഹ്നങ്ങൾ.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1000&q=80"
-  },
-
-  // --- Candid Moments across 9 Onam Reunions ---
-  {
-    id: 51,
-    title_ml: "ലാസ്റ്റ് ബെഞ്ചിലെ പഴയ വീരകഥകൾ",
-    title_en: "Last Benchers Sharing Old Pranks",
-    reunion: "r9",
-    reunion_name_ml: "9-ാം ഓണസംഗമം: മഷിത്തണ്ട് ഓണപ്പൊലിമ",
-    year: 2025,
-    category: "candid",
-    venue_ml: "ഓഡിറ്റോറിയം കോർണർ",
-    desc_ml: "ടീച്ചർ അറിയാതെ ചോറ്റുപാത്രം തുറന്ന കഥ പറഞ്ഞ് പൊട്ടിച്ചിരിക്കുന്ന കൂട്ടുകാർ.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 52,
-    title_ml: "തൃശ്ശൂർ പൂരം ഓർമ്മകൾ പങ്കുവെക്കൽ",
-    title_en: "Thrissur Pooram Memories Recap",
-    reunion: "r5",
-    reunion_name_ml: "5-ാം ഓണസംഗമം: 30-ാം വസന്തം",
-    year: 2021,
-    category: "candid",
-    venue_ml: "പുഴയ്ക്കൽ",
-    desc_ml: "സ്കൂളിൽ പഠിക്കുമ്പോൾ പൂരപ്പറമ്പിൽ ഒളിച്ചുപോയ കഥകൾ വീണ്ടും സജീവമായി.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 53,
-    title_ml: "സെൽഫിയെടുക്കാൻ തിടുക്കം കൂട്ടിയവർ",
-    title_en: "The High-Energy Selfie Rush",
-    reunion: "r7",
-    reunion_name_ml: "7-ാം ഓണസംഗമം: സൗഹൃദ സാഗരം",
-    year: 2023,
-    category: "candid",
-    venue_ml: "അതിരപ്പിള്ളി വ്യൂപോയിന്റ്",
-    desc_ml: "എല്ലാവരെയും ഒരൊറ്റ ഫ്രെയിമിലാക്കാൻ നടത്തിയ കഷ്ടപ്പാടും ഒടുവിലെ ചിരിയും.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1517457373958-b7bdd4587205?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 54,
-    title_ml: "മഷിത്തണ്ട് ഓർമ്മത്താളിൽ കയ്യൊപ്പ്",
-    title_en: "Signing the Memory Register",
-    reunion: "r9",
-    reunion_name_ml: "9-ാം ഓണസംഗമം: മഷിത്തണ്ട് ഓണപ്പൊലിമ",
-    year: 2025,
-    category: "candid",
-    venue_ml: "രജിസ്ട്രേഷൻ കൗണ്ടർ",
-    desc_ml: "പഴയ കയ്യക്ഷരത്തിൽ തങ്ങളുടെ പേരും ഫോൺ നമ്പറും കുറിച്ചിടുന്ന സ്നേഹം.",
-    aspect: "portrait",
-    image: "https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80"
-  },
-  {
-    id: 55,
-    title_ml: "വിടപറച്ചിലിന്റെ സന്ധ്യയും ഇനിയുള്ള കാത്തിരിപ്പും",
-    title_en: "Farewell at Twilight Until Next Onam",
-    reunion: "r9",
-    reunion_name_ml: "9-ാം ഓണസംഗമം: മഷിത്തണ്ട് ഓണപ്പൊലിമ",
-    year: 2025,
-    category: "reunion",
-    venue_ml: "സ്കൂൾ കാമ്പസ് പടിവാതിൽ",
-    desc_ml: "പിരിയാൻ മടിച്ച്, അടുത്ത ഓണത്തിനും വീണ്ടും കാണാമെന്ന വാഗ്ദാനത്തോടെ...",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1000&q=80"
-  },
-  {
-    id: 56,
-    title_ml: "മഷിത്തണ്ട് കുടുംബാംഗങ്ങൾ ഒന്നിച്ച ഓണസുദിനം",
-    title_en: "The Everlasting Mashithandu Family",
-    reunion: "r9",
-    reunion_name_ml: "9-ാം ഓണസംഗമം: മഷിത്തണ്ട് ഓണപ്പൊലിമ",
-    year: 2025,
-    category: "reunion",
-    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    desc_ml: "സൗഹൃദത്തിന് മരണമില്ലെന്ന് തെളിയിച്ച പൂങ്കുന്നത്തിന്റെ അഭിമാന ബാച്ച് 1991.",
-    aspect: "landscape",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80"
-  }
-];
+const GALLERY_DATA = (window.MEDIA_MANIFEST || []).map(item => ({
+  ...item,
+  reunion_name_ml: item.reunion_name_ml || REUNION_TITLE_MAP[item.reunion] || "ഓണസംഗമം"
+}));
 
 // Preloaded nostalgic guestbook memories from classmates
 const INITIAL_MEMORIES = [
@@ -929,7 +84,7 @@ const INITIAL_MEMORIES = [
     role: "Class Leader (1991)",
     avatar: "slate",
     date: "07 Sep 2025",
-    note_ml: "34 വർഷങ്ങൾക്ക് മുൻപ് മാർച്ച് മാസത്തിൽ സ്കൂൾ വിട്ടിറങ്ങുമ്പോൾ കരഞ്ഞത് ഓർമ്മയുണ്ട്. പക്ഷേ 2017 മുതൽ നടന്ന ഈ 9 ഓണാഘോഷ സംഗമങ്ങളും തന്ന ആശ്വാസം വാക്കുകൾക്ക് അതീതമാണ്. നന്ദി മഷിത്തണ്ട് കൂട്ടുകാരെ!",
+    note_ml: "34 വർഷങ്ങൾക്ക് മുൻപ് മാർച്ച് മാസത്തിൽ സ്കൂൾ വിട്ടിറങ്ങുമ്പോൾ കരഞ്ഞത് ഓർമ്മയുണ്ട്. പക്ഷേ 2017 മുതൽ നടന്ന ഈ ഓണാഘോഷ സംഗമങ്ങൾ തന്ന ആശ്വാസം വാക്കുകൾക്ക് അതീതമാണ്. നന്ദി മഷിത്തണ്ട് കൂട്ടുകാരെ!",
     likes: 34
   },
   {
@@ -939,7 +94,7 @@ const INITIAL_MEMORIES = [
     role: "10-B",
     avatar: "inkpot",
     date: "11 Nov 2024",
-    note_ml: "സരസ്വതി ടീച്ചറുടെ മലയാളം ക്ലാസ്സിലെ 'കവിത ചൊല്ലൽ' ഇന്നും മനസ്സിലുണ്ട്. പൂങ്കുന്നം റെയിൽവേ ഗേറ്റിൽ കാത്തുനിന്ന ആ കാലത്തേക്ക് ഒരു നിമിഷം തിരിച്ചുപോയതുപോലെ തോന്നുന്നു.",
+    note_ml: "മലയാളം ക്ലാസ്സിലെ 'കവിത ചൊല്ലൽ' ഇന്നും മനസ്സിലുണ്ട്. പൂങ്കുന്നം റെയിൽവേ ഗേറ്റിൽ കാത്തുനിന്ന ആ കാലത്തേക്ക് ഒരു നിമിഷം തിരിച്ചുപോയതുപോലെ തോന്നുന്നു.",
     likes: 29
   },
   {
@@ -949,7 +104,7 @@ const INITIAL_MEMORIES = [
     role: "Last Bench",
     avatar: "cycle",
     date: "12 Nov 2024",
-    note_ml: "പി.ടി സാറിന്റെ വിസിലടിയും ഗ്രൗണ്ടിലെ പൊടിപടലങ്ങളും! കണക്ക് പീരിയഡിൽ പുറത്തു നിൽക്കാൻ പറഞ്ഞ രാമൻ സാറിനോട് ഇപ്പോൾ ഒരുപാട് സ്നേഹം മാത്രം തോന്നുന്നു.",
+    note_ml: "പി.ടി വിസിലടിയും ഗ്രൗണ്ടിലെ പൊടിപടലങ്ങളും! കണക്ക് പീരിയഡിൽ പുറത്തു നിൽക്കാൻ പറഞ്ഞ അധ്യാപകരോട് ഇപ്പോൾ ഒരുപാട് സ്നേഹം മാത്രം തോന്നുന്നു.",
     likes: 41
   },
   {

@@ -4,6 +4,13 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const PAGE_SIZE = 48;
+
+  // Hydrate static media slots from centralized MEDIA_CONFIG
+  if (window.MEDIA_CONFIG && typeof window.MEDIA_CONFIG.hydrateStaticMedia === 'function') {
+    window.MEDIA_CONFIG.hydrateStaticMedia(document);
+  }
+
   // Application State
   const state = {
     allPhotos: [],
@@ -11,6 +18,7 @@ document.addEventListener('DOMContentLoaded', () => {
     currentCategory: 'all',
     currentReunionFilter: 'all',
     searchQuery: '',
+    visibleCount: PAGE_SIZE,
     viewMode: 'grid', // 'grid' or 'masonry'
     activeLightboxIndex: 0,
     isPlayingAudio: false,
@@ -18,6 +26,46 @@ document.addEventListener('DOMContentLoaded', () => {
     audioMelodyTimer: null,
     memories: []
   };
+
+  function resolveMedia(relPath, variant = 'full') {
+    if (!relPath) return '';
+    if (window.MEDIA_CONFIG && typeof window.MEDIA_CONFIG.resolve === 'function') {
+      return window.MEDIA_CONFIG.resolve(relPath, variant);
+    }
+    return relPath;
+  }
+
+  function resolveFallbackMedia(variant = 'full') {
+    if (window.MEDIA_CONFIG && typeof window.MEDIA_CONFIG.resolveSlot === 'function') {
+      return window.MEDIA_CONFIG.resolveSlot('fallback', variant);
+    }
+    return '';
+  }
+
+  function resolvePhotoUrl(photo, variant = 'thumb') {
+    if (!photo) return '';
+    const raw = photo.path || photo.src || photo.image || '';
+    if (!raw) return resolveFallbackMedia(variant);
+    return resolveMedia(raw, variant);
+  }
+
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function syncBodyModalLock() {
+    const ids = ['lightboxModal', 'uploadModal', 'memoryModal', 'mobileDrawer'];
+    const anyOpen = ids.some(id => {
+      const el = document.getElementById(id);
+      return el && (el.classList.contains('active') || el.classList.contains('open'));
+    });
+    document.body.classList.toggle('modal-open', anyOpen);
+  }
 
   // Initialize Data
   initPhotos();
@@ -40,14 +88,26 @@ document.addEventListener('DOMContentLoaded', () => {
      Data Initialization
      ========================================================================== */
   function initPhotos() {
-    const savedCustomPhotos = JSON.parse(localStorage.getItem('mashithandu_custom_photos') || '[]');
-    state.allPhotos = [...savedCustomPhotos, ...GALLERY_DATA];
+    let savedCustomPhotos = [];
+    try {
+      savedCustomPhotos = JSON.parse(localStorage.getItem('mashithandu_custom_photos') || '[]');
+    } catch (e) {
+      savedCustomPhotos = [];
+    }
+    const baseGallery = typeof GALLERY_DATA !== 'undefined' ? GALLERY_DATA : [];
+    state.allPhotos = [...savedCustomPhotos, ...baseGallery];
     state.filteredPhotos = [...state.allPhotos];
   }
 
   function initMemories() {
-    const savedMemories = JSON.parse(localStorage.getItem('mashithandu_memories') || '[]');
-    state.memories = [...savedMemories, ...INITIAL_MEMORIES];
+    let savedMemories = [];
+    try {
+      savedMemories = JSON.parse(localStorage.getItem('mashithandu_memories') || '[]');
+    } catch (e) {
+      savedMemories = [];
+    }
+    const baseMemories = typeof INITIAL_MEMORIES !== 'undefined' ? INITIAL_MEMORIES : [];
+    state.memories = [...savedMemories, ...baseMemories];
   }
 
   /* ==========================================================================
@@ -55,19 +115,18 @@ document.addEventListener('DOMContentLoaded', () => {
      ========================================================================== */
   function initHeader() {
     const header = document.querySelector('.site-header');
-    window.addEventListener('scroll', () => {
-      if (window.scrollY > 30) {
-        header.classList.add('scrolled');
-      } else {
-        header.classList.remove('scrolled');
-      }
-    });
-
-    // Mobile nav active state tracking
     const sections = document.querySelectorAll('section[id]');
     const mobileNavLinks = document.querySelectorAll('.mobile-nav-item');
 
     window.addEventListener('scroll', () => {
+      if (header) {
+        if (window.scrollY > 30) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+
       let currentSectionId = '';
       const scrollPos = window.scrollY + 200;
 
@@ -78,14 +137,58 @@ document.addEventListener('DOMContentLoaded', () => {
       });
 
       mobileNavLinks.forEach(link => {
-        const href = link.getAttribute('href').replace('#', '');
+        const href = (link.getAttribute('href') || '').replace('#', '');
         if (href === currentSectionId) {
           link.classList.add('active');
         } else {
           link.classList.remove('active');
         }
       });
-    });
+    }, { passive: true });
+
+    // Mobile / Tablet Navigation Drawer
+    const btnMobileMenu = document.getElementById('btnMobileMenu');
+    const mobileDrawer = document.getElementById('mobileDrawer');
+
+    if (btnMobileMenu && mobileDrawer) {
+      const closeDrawer = () => {
+        mobileDrawer.classList.remove('active', 'open');
+        btnMobileMenu.setAttribute('aria-expanded', 'false');
+        mobileDrawer.setAttribute('aria-hidden', 'true');
+        syncBodyModalLock();
+      };
+
+      const openDrawer = () => {
+        mobileDrawer.classList.add('active');
+        btnMobileMenu.setAttribute('aria-expanded', 'true');
+        mobileDrawer.setAttribute('aria-hidden', 'false');
+        syncBodyModalLock();
+      };
+
+      btnMobileMenu.addEventListener('click', () => {
+        if (mobileDrawer.classList.contains('active') || mobileDrawer.classList.contains('open')) {
+          closeDrawer();
+        } else {
+          openDrawer();
+        }
+      });
+
+      mobileDrawer.addEventListener('click', (e) => {
+        if (
+          e.target === mobileDrawer ||
+          e.target.closest('#mobileDrawerBackdrop, .mobile-drawer-backdrop, #btnCloseMobileDrawer, .btn-close-drawer, .mobile-drawer-close, [data-drawer-close], [data-close-drawer]') ||
+          e.target.closest('a[href^="#"], .btn-open-upload-modal')
+        ) {
+          closeDrawer();
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && (mobileDrawer.classList.contains('active') || mobileDrawer.classList.contains('open'))) {
+          closeDrawer();
+        }
+      });
+    }
   }
 
   /* ==========================================================================
@@ -97,12 +200,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const ctx = canvas.getContext('2d');
     let isDrawing = false;
     let hasWiped = false;
+    let hasWipedAll = false;
+    let lastCanvasWidth = 0;
 
     function resizeCanvas() {
-      const rect = canvas.parentElement.getBoundingClientRect();
+      const parent = canvas.parentElement;
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      const currentWidth = Math.round(rect.width);
+      if (!currentWidth || currentWidth === lastCanvasWidth) return;
+      lastCanvasWidth = currentWidth;
+
       canvas.width = rect.width;
       canvas.height = rect.height;
-      drawSlateSurface();
+
+      if (hasWipedAll) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.globalCompositeOperation = 'source-over';
+      } else {
+        drawSlateSurface();
+      }
     }
 
     function drawSlateSurface() {
@@ -129,26 +246,33 @@ document.addEventListener('DOMContentLoaded', () => {
         ctx.fillRect(x, y, 1.5, 1.5);
       }
 
+      const isNarrow = canvas.width < 360;
+      const isMedium = canvas.width < 440;
+      const titleSize = isNarrow ? 26 : (isMedium ? 30 : 36);
+      const subSize = isNarrow ? 13 : (isMedium ? 14 : 16);
+      const hintSize = isNarrow ? 11.5 : (isMedium ? 12.5 : 14);
+      const maxTextWidth = Math.max(canvas.width - 24, 160);
+
       // Chalk written Malayalam text
       ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(250, 248, 240, 0.9)';
-      
+
       // Title
-      ctx.font = 'bold 36px "Noto Serif Malayalam", Georgia, serif';
-      ctx.fillText('മഷിത്തണ്ട്', canvas.width / 2, canvas.height / 2 - 38);
+      ctx.font = `bold ${titleSize}px "Noto Serif Malayalam", Georgia, serif`;
+      ctx.fillText('മഷിത്തണ്ട്', canvas.width / 2, canvas.height / 2 - 36, maxTextWidth);
 
       // Subtitle
-      ctx.font = '600 16px "Gayathri", sans-serif';
+      ctx.font = `600 ${subSize}px "Gayathri", sans-serif`;
       ctx.fillStyle = 'rgba(231, 173, 82, 0.95)';
-      ctx.fillText('GMHHS Punkunnam • 1991 SSLC Batch', canvas.width / 2, canvas.height / 2 - 2);
+      ctx.fillText('GMHHS Punkunnam • 1991 SSLC Batch', canvas.width / 2, canvas.height / 2 - 2, maxTextWidth);
 
       // Interactive Hint
-      ctx.font = '14px "Outfit", sans-serif';
+      ctx.font = `${hintSize}px "Outfit", sans-serif`;
       ctx.fillStyle = 'rgba(240, 240, 230, 0.85)';
-      ctx.fillText('✨ Drag finger to wipe slate & reveal photo...', canvas.width / 2, canvas.height / 2 + 42);
+      ctx.fillText('Drag finger to wipe slate & reveal photo...', canvas.width / 2, canvas.height / 2 + 38, maxTextWidth);
 
       // Small flower / Peperomia stem illustration in chalk
-      drawChalkLeaf(ctx, canvas.width / 2, canvas.height / 2 + 75);
+      drawChalkLeaf(ctx, canvas.width / 2, canvas.height / 2 + 70);
     }
 
     function drawChalkLeaf(c, x, y) {
@@ -229,6 +353,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (btnReset) {
       btnReset.addEventListener('click', () => {
         hasWiped = false;
+        hasWipedAll = false;
         drawSlateSurface();
         showToast('സ്ലേറ്റ് വീണ്ടും തയ്യാറായി!');
       });
@@ -238,8 +363,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const btnWipeAll = document.getElementById('btnWipeAllSlate');
     if (btnWipeAll) {
       btnWipeAll.addEventListener('click', () => {
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        hasWiped = true;
+        hasWipedAll = true;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.globalCompositeOperation = 'source-over';
         playWipeSound();
         showToast('ഓർമ്മച്ചിത്രം വെളിച്ചത്തിലേക്ക്!');
       });
@@ -250,50 +377,55 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     9 Reunions Milestone Carousel (Onam Gatherings 2017-2025)
+     Onam Reunions Carousel (2023-2024 Real Archive)
      ========================================================================== */
   function initReunionsCarousel() {
     const track = document.getElementById('reunionsTrack');
     const prevBtn = document.getElementById('btnPrevReunion');
     const nextBtn = document.getElementById('btnNextReunion');
-    const counterEl = document.getElementById('carouselCounter');
 
     if (!track) return;
 
+    const reunions = typeof REUNIONS_DATA !== 'undefined' ? REUNIONS_DATA : [];
+
     // Render Reunion Cards
-    track.innerHTML = REUNIONS_DATA.map((r, index) => {
+    track.innerHTML = reunions.map(r => {
       const photosCount = state.allPhotos.filter(p => p.reunion === r.id).length;
       const ordinal = getOrdinalSuffix(r.edition);
+      const coverUrl = r.coverKey
+        ? resolveMedia(r.coverKey, 'full')
+        : (r.cover ? resolveMedia(r.cover, 'full') : resolveFallbackMedia('full'));
+
       return `
-        <article class="reunion-card" data-reunion-id="${r.id}">
+        <article class="reunion-card" data-reunion-id="${escapeHtml(r.id)}">
           <div class="reunion-card-media">
-            <img class="reunion-card-img" src="${r.cover}" alt="${r.title_ml}" loading="lazy" onerror="this.src=getSvgFallback('${r.title_ml}', '${r.year}')" />
+            <img class="reunion-card-img" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(r.title_ml)}" data-year="${escapeHtml(r.year)}" loading="lazy" onerror="this.onerror=null;this.src=getSvgFallback(this.alt, this.dataset.year)" />
             <span class="reunion-badge-edition">
               <span>★</span> ${r.edition}${ordinal} Reunion
             </span>
-            <span class="reunion-badge-year">${r.year}</span>
+            <span class="reunion-badge-year">${escapeHtml(r.year)}</span>
           </div>
           <div class="reunion-card-body">
-            <h3 class="reunion-card-title">${r.title_ml}</h3>
-            <p class="reunion-card-theme">"${r.theme}"</p>
+            <h3 class="reunion-card-title">${escapeHtml(r.title_ml)}</h3>
+            <p class="reunion-card-theme">"${escapeHtml(r.theme)}"</p>
             <div class="reunion-card-meta">
               <div class="meta-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                <span><strong>Venue:</strong> ${r.venue_ml}</span>
+                <span><strong>Venue:</strong> ${escapeHtml(r.venue_ml)}</span>
               </div>
               <div class="meta-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <span><strong>Date:</strong> ${r.date}</span>
+                <span><strong>Date:</strong> ${escapeHtml(r.date)}</span>
               </div>
               <div class="meta-row">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-                <span><strong>Attendees:</strong> ${r.attendees}</span>
+                <span><strong>Attendees:</strong> ${escapeHtml(r.attendees)}</span>
               </div>
             </div>
             <div class="reunion-card-action">
-              <button class="btn-filter-reunion" data-reunion="${r.id}">
+              <button class="btn-filter-reunion" data-reunion="${escapeHtml(r.id)}">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                <span>View Photos (${photosCount > 0 ? photosCount : '5+'})</span>
+                <span>View Photos (${photosCount.toLocaleString('en-US')})</span>
               </button>
             </div>
           </div>
@@ -314,7 +446,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // Click "ചിത്രങ്ങൾ കാണുക" on any reunion card
+    // Click "View Photos" on any reunion card
     track.addEventListener('click', (e) => {
       const btn = e.target.closest('.btn-filter-reunion');
       if (!btn) return;
@@ -323,19 +455,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function syncFilterChipHighlight(targetCategory) {
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    const matchingChip = document.querySelector(`.filter-chip[data-category="${targetCategory}"]`);
+    if (matchingChip) {
+      matchingChip.classList.add('active');
+    } else {
+      const allChip = document.querySelector('.filter-chip[data-category="all"]');
+      if (allChip) allChip.classList.add('active');
+    }
+  }
+
   function filterByReunion(reunionId) {
     state.currentCategory = 'all';
     state.currentReunionFilter = reunionId;
     state.searchQuery = '';
+    state.visibleCount = PAGE_SIZE;
+
+    const searchInput = document.getElementById('gallerySearch');
+    if (searchInput) searchInput.value = '';
 
     // Update Dropdown UI
     const dropdown = document.getElementById('reunionSelect');
     if (dropdown) dropdown.value = reunionId;
 
-    // Update Filter Chips UI
-    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-    const allChip = document.querySelector('.filter-chip[data-category="all"]');
-    if (allChip) allChip.classList.add('active');
+    // Activate matching r8/r7 chip (or all if not present)
+    syncFilterChipHighlight(reunionId);
 
     applyFilters();
 
@@ -345,25 +490,34 @@ document.addEventListener('DOMContentLoaded', () => {
       gallerySec.scrollIntoView({ behavior: 'smooth' });
     }
 
-    const rInfo = REUNIONS_DATA.find(r => r.id === reunionId);
+    const rInfo = (typeof REUNIONS_DATA !== 'undefined' ? REUNIONS_DATA : []).find(r => r.id === reunionId);
     if (rInfo) {
       showToast(`${rInfo.edition}${getOrdinalSuffix(rInfo.edition)} Reunion (${rInfo.year}) selected!`);
     }
   }
 
   /* ==========================================================================
-     50+ Photo Gallery Engine
+     Photo Gallery Engine (1,251 Photos + Paginated Rendering)
      ========================================================================== */
   function initGallery() {
+    const reunions = typeof REUNIONS_DATA !== 'undefined' ? REUNIONS_DATA : [];
+
     // Populate Reunion Dropdown Options
     const select = document.getElementById('reunionSelect');
     if (select) {
       select.innerHTML = `
-        <option value="all">All Reunions (1-9)</option>
-        ${REUNIONS_DATA.map(r => `<option value="${r.id}">${r.edition}${getOrdinalSuffix(r.edition)} Reunion (${r.year}) - ${r.title_ml}</option>`).join('')}
+        <option value="all">All Reunions (2023–2024)</option>
+        ${reunions.map(r => `<option value="${escapeHtml(r.id)}">${r.edition}${getOrdinalSuffix(r.edition)} Reunion (${r.year}) - ${escapeHtml(r.title_ml)}</option>`).join('')}
       `;
       select.addEventListener('change', (e) => {
         state.currentReunionFilter = e.target.value;
+        if (state.currentCategory === 'r8' || state.currentCategory === 'r7') {
+          state.currentCategory = 'all';
+        }
+        if (state.currentCategory === 'all') {
+          syncFilterChipHighlight(state.currentReunionFilter === 'all' ? 'all' : state.currentReunionFilter);
+        }
+        state.visibleCount = PAGE_SIZE;
         applyFilters();
       });
     }
@@ -374,9 +528,23 @@ document.addEventListener('DOMContentLoaded', () => {
       chipsContainer.addEventListener('click', (e) => {
         const chip = e.target.closest('.filter-chip');
         if (!chip) return;
+        const cat = chip.getAttribute('data-category');
         document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
         chip.classList.add('active');
-        state.currentCategory = chip.getAttribute('data-category');
+
+        if (cat === 'r8' || cat === 'r7') {
+          state.currentReunionFilter = cat;
+          state.currentCategory = 'all';
+          if (select) select.value = cat;
+        } else if (cat === 'all') {
+          state.currentCategory = 'all';
+          state.currentReunionFilter = 'all';
+          if (select) select.value = 'all';
+        } else {
+          state.currentCategory = cat;
+        }
+
+        state.visibleCount = PAGE_SIZE;
         applyFilters();
       });
     }
@@ -386,6 +554,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (searchInput) {
       searchInput.addEventListener('input', (e) => {
         state.searchQuery = e.target.value.trim().toLowerCase();
+        state.visibleCount = PAGE_SIZE;
         applyFilters();
       });
     }
@@ -412,15 +581,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // Initial render
-    renderGallery();
+    applyFilters();
   }
 
   function applyFilters() {
     state.filteredPhotos = state.allPhotos.filter(item => {
-      // Category filter
+      // Category / aspect filter
       if (state.currentCategory !== 'all') {
-        if (state.currentCategory === 'reunions' && item.category !== 'reunion') return false;
-        if (state.currentCategory !== 'reunions' && item.category !== state.currentCategory) return false;
+        if (state.currentCategory === 'portrait') {
+          if (item.aspect !== 'portrait') return false;
+        } else if (state.currentCategory === 'reunions') {
+          if (item.category !== 'reunion') return false;
+        } else if (item.category !== state.currentCategory) {
+          return false;
+        }
       }
 
       // Reunion filter
@@ -428,15 +602,21 @@ document.addEventListener('DOMContentLoaded', () => {
         if (item.reunion !== state.currentReunionFilter) return false;
       }
 
-      // Search query
+      // Search query (Malayalam/English title, date, year, slug, venue, category)
       if (state.searchQuery) {
         const q = state.searchQuery;
-        const matchTitleMl = (item.title_ml || '').toLowerCase().includes(q);
-        const matchTitleEn = (item.title_en || '').toLowerCase().includes(q);
-        const matchDesc = (item.desc_ml || '').toLowerCase().includes(q);
-        const matchVenue = (item.venue_ml || '').toLowerCase().includes(q);
-        const matchYear = String(item.year || '').includes(q);
-        if (!matchTitleMl && !matchTitleEn && !matchDesc && !matchVenue && !matchYear) return false;
+        const haystack = [
+          item.title_ml,
+          item.title_en,
+          item.desc_ml,
+          item.venue_ml,
+          item.date,
+          item.year,
+          item.slug,
+          item.category,
+          item.reunion_name_ml
+        ].map(v => String(v || '').toLowerCase()).join(' ');
+        if (!haystack.includes(q)) return false;
       }
 
       return true;
@@ -445,16 +625,31 @@ document.addEventListener('DOMContentLoaded', () => {
     renderGallery();
   }
 
+  function getPaginationContainer(grid) {
+    let pagination = document.getElementById('galleryPagination');
+    if (!pagination && grid && grid.parentElement) {
+      pagination = document.createElement('div');
+      pagination.id = 'galleryPagination';
+      pagination.className = 'gallery-pagination';
+      grid.insertAdjacentElement('afterend', pagination);
+    }
+    return pagination;
+  }
+
   function renderGallery() {
     const grid = document.getElementById('galleryGrid');
     const countBadge = document.getElementById('galleryCountBadge');
     if (!grid) return;
 
+    const total = state.filteredPhotos.length;
+    const pagination = getPaginationContainer(grid);
+
     if (countBadge) {
-      countBadge.textContent = `${state.filteredPhotos.length} Photos Available`;
+      countBadge.textContent = `${total.toLocaleString('en-US')} Photos Available`;
     }
 
-    if (state.filteredPhotos.length === 0) {
+    if (total === 0) {
+      if (pagination) pagination.innerHTML = '';
       grid.innerHTML = `
         <div class="gallery-empty">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
@@ -469,29 +664,31 @@ document.addEventListener('DOMContentLoaded', () => {
           state.currentCategory = 'all';
           state.currentReunionFilter = 'all';
           state.searchQuery = '';
+          state.visibleCount = PAGE_SIZE;
           const searchInput = document.getElementById('gallerySearch');
           if (searchInput) searchInput.value = '';
           const select = document.getElementById('reunionSelect');
           if (select) select.value = 'all';
-          document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
-          const allChip = document.querySelector('.filter-chip[data-category="all"]');
-          if (allChip) allChip.classList.add('active');
+          syncFilterChipHighlight('all');
           applyFilters();
         });
       }
       return;
     }
 
-    grid.innerHTML = state.filteredPhotos.map((photo, index) => {
+    const visiblePhotos = state.filteredPhotos.slice(0, state.visibleCount);
+
+    grid.innerHTML = visiblePhotos.map((photo, index) => {
       const aspectClass = photo.aspect === 'portrait' ? 'aspect-portrait' : (photo.aspect === 'square' ? 'aspect-square' : 'aspect-landscape');
       const catLabel = getCategoryDisplayName(photo.category);
+      const thumbUrl = resolvePhotoUrl(photo, 'thumb');
       return `
         <div class="gallery-item ${aspectClass}" data-index="${index}">
           <div class="gallery-img-wrap">
-            <img class="gallery-img" src="${photo.image}" alt="${photo.title_ml}" loading="lazy" onerror="this.src=getSvgFallback('${photo.title_ml}', '${photo.year}')" />
+            <img class="gallery-img" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(photo.title_ml)}" data-year="${escapeHtml(photo.year)}" loading="lazy" onerror="this.onerror=null;this.src=getSvgFallback(this.alt, this.dataset.year)" />
             <div class="gallery-item-badges">
-              <span class="item-badge-year">${photo.year}</span>
-              <span class="item-badge-cat">${catLabel}</span>
+              <span class="item-badge-year">${escapeHtml(photo.year)}</span>
+              <span class="item-badge-cat">${escapeHtml(catLabel)}</span>
             </div>
             <div class="gallery-item-overlay">
               <span class="btn-item-expand" title="View Photo">
@@ -500,10 +697,10 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
           <div class="gallery-item-content">
-            <h4 class="gallery-item-title">${photo.title_ml}</h4>
+            <h4 class="gallery-item-title">${escapeHtml(photo.title_ml)}</h4>
             <div class="gallery-item-venue">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>${photo.venue_ml || 'Thrissur'}</span>
+              <span>${escapeHtml(photo.venue_ml || 'Thrissur')}${photo.date ? ` • ${escapeHtml(photo.date)}` : ''}</span>
             </div>
           </div>
         </div>
@@ -517,15 +714,51 @@ document.addEventListener('DOMContentLoaded', () => {
         openLightbox(idx);
       });
     });
+
+    // Render Pagination Outside #galleryGrid
+    if (pagination) {
+      const shown = visiblePhotos.length;
+      const remaining = total - shown;
+      const nextStep = Math.min(PAGE_SIZE, remaining);
+
+      pagination.innerHTML = `
+        <div class="pagination-status">Showing ${shown.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} photos</div>
+        ${remaining > 0 ? `
+          <div class="pagination-actions">
+            <button id="btnLoadMorePhotos" type="button" class="btn-primary btn-load-more">
+              <span>Load More Photos (+${nextStep})</span>
+            </button>
+            <button id="btnShowAllPhotos" type="button" class="btn-secondary btn-show-all">
+              <span>Show All Remaining (${remaining.toLocaleString('en-US')})</span>
+            </button>
+          </div>
+        ` : ''}
+      `;
+
+      const btnLoadMore = document.getElementById('btnLoadMorePhotos');
+      if (btnLoadMore) {
+        btnLoadMore.addEventListener('click', () => {
+          state.visibleCount += PAGE_SIZE;
+          renderGallery();
+        });
+      }
+
+      const btnShowAll = document.getElementById('btnShowAllPhotos');
+      if (btnShowAll) {
+        btnShowAll.addEventListener('click', () => {
+          state.visibleCount = state.filteredPhotos.length;
+          renderGallery();
+        });
+      }
+    }
   }
 
   function getCategoryDisplayName(cat) {
     switch (cat) {
-      case 'reunion': return 'Reunion';
-      case 'vintage': return 'Class 10';
-      case 'teachers': return 'Teachers';
-      case 'campus': return 'Campus';
+      case 'teachers': return 'Teachers & Stage';
+      case 'campus': return 'Campus & Group';
       case 'candid': return 'Candid';
+      case 'reunion': return 'Reunion';
       default: return 'Memory';
     }
   }
@@ -615,9 +848,12 @@ document.addEventListener('DOMContentLoaded', () => {
       downloadBtn.addEventListener('click', () => {
         const photo = state.filteredPhotos[state.activeLightboxIndex];
         if (!photo) return;
+        const resolvedUrl = resolvePhotoUrl(photo, 'full');
+        const cleanUrl = (resolvedUrl || '').split('?')[0].split('#')[0].toLowerCase();
+        const ext = cleanUrl.endsWith('.webp') ? 'webp' : (cleanUrl.endsWith('.png') ? 'png' : 'jpg');
         const link = document.createElement('a');
-        link.href = photo.image;
-        link.download = `mashithandu-1991-photo-${photo.id}.jpg`;
+        link.href = resolvedUrl;
+        link.download = `mashithandu-1991-photo-${photo.slug || photo.id}.${ext}`;
         link.target = '_blank';
         document.body.appendChild(link);
         link.click();
@@ -633,14 +869,14 @@ document.addEventListener('DOMContentLoaded', () => {
     state.activeLightboxIndex = index;
     updateLightboxContent();
     modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+    syncBodyModalLock();
   }
 
   function closeLightbox() {
     const modal = document.getElementById('lightboxModal');
     if (!modal) return;
     modal.classList.remove('active');
-    document.body.style.overflow = '';
+    syncBodyModalLock();
   }
 
   function prevLightboxPhoto() {
@@ -667,27 +903,44 @@ document.addEventListener('DOMContentLoaded', () => {
     const yearBadge = document.getElementById('lightboxYearBadge');
     const catBadge = document.getElementById('lightboxCatBadge');
 
+    const fullUrl = resolvePhotoUrl(photo, 'full');
+
     if (img) {
-      img.src = photo.image;
-      img.alt = photo.title_ml;
       img.onerror = () => {
+        img.onerror = null;
         img.src = getSvgFallback(photo.title_ml, photo.year);
       };
+      img.src = fullUrl;
+      img.alt = photo.title_ml || 'Reunion Photo';
+    }
+
+    // Preload adjacent next photo in full resolution
+    if (state.filteredPhotos.length > 1) {
+      const nextIdx = (state.activeLightboxIndex + 1) % state.filteredPhotos.length;
+      const nextPhoto = state.filteredPhotos[nextIdx];
+      const nextUrl = resolvePhotoUrl(nextPhoto, 'full');
+      if (nextUrl) {
+        const preloader = new Image();
+        preloader.src = nextUrl;
+      }
     }
 
     if (counter) {
-      counter.textContent = `${state.activeLightboxIndex + 1} / ${state.filteredPhotos.length}`;
+      counter.textContent = `${(state.activeLightboxIndex + 1).toLocaleString('en-US')} / ${state.filteredPhotos.length.toLocaleString('en-US')}`;
     }
 
     if (title) title.textContent = photo.title_ml;
-    if (venue) venue.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span><strong>Venue:</strong> ${photo.venue_ml || 'Thrissur'}</span>`;
+    if (venue) {
+      const venueText = `${photo.venue_ml || 'Thrissur'}${photo.date ? ` • ${photo.date}` : ''}`;
+      venue.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span><strong>Venue:</strong> ${escapeHtml(venueText)}</span>`;
+    }
     if (desc) desc.textContent = photo.desc_ml || '';
     if (yearBadge) yearBadge.textContent = photo.year;
     if (catBadge) catBadge.textContent = getCategoryDisplayName(photo.category);
   }
 
   /* ==========================================================================
-     Then & Now Interactive Comparison Slider (1991 vs 2024)
+     Then & Now Interactive Comparison Slider (2023 vs 2024)
      ========================================================================== */
   function initThenNowSlider() {
     const container = document.getElementById('comparisonSlider');
@@ -697,40 +950,95 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!container || !handle || !afterImgWrapper) return;
 
     let isSliding = false;
+    let currentPct = 50;
 
-    function setSliderPos(x) {
-      const rect = container.getBoundingClientRect();
-      let pos = (x - rect.left) / rect.width;
-      if (pos < 0.05) pos = 0.05;
-      if (pos > 0.95) pos = 0.95;
-      const pct = pos * 100;
-      handle.style.left = `${pct}%`;
-      afterImgWrapper.style.width = `${pct}%`;
+    container.setAttribute('tabindex', '0');
+    container.setAttribute('role', 'slider');
+    container.setAttribute('aria-label', 'Compare 2023 Mmade Onam and 2024 Chinganilavu');
+    container.setAttribute('aria-valuemin', '5');
+    container.setAttribute('aria-valuemax', '95');
+    container.setAttribute('aria-valuenow', '50');
+
+    function applyPct(pct) {
+      const clamped = Math.max(5, Math.min(95, pct));
+      currentPct = clamped;
+      container.style.setProperty('--compare-pos', `${clamped}%`);
+      handle.style.left = `${clamped}%`;
+      container.setAttribute('aria-valuenow', String(Math.round(clamped)));
     }
 
-    container.addEventListener('mousedown', (e) => {
-      isSliding = true;
-      setSliderPos(e.clientX);
+    function setSliderPos(clientX) {
+      const rect = container.getBoundingClientRect();
+      if (!rect.width) return;
+      const pos = (clientX - rect.left) / rect.width;
+      applyPct(pos * 100);
+    }
+
+    applyPct(50);
+
+    container.addEventListener('dragstart', (e) => e.preventDefault());
+
+    if (window.PointerEvent) {
+      container.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        isSliding = true;
+        container.setPointerCapture?.(e.pointerId);
+        setSliderPos(e.clientX);
+      });
+      const stopSliding = (e) => {
+        isSliding = false;
+        if (e && e.pointerId !== undefined && container.hasPointerCapture?.(e.pointerId)) {
+          container.releasePointerCapture?.(e.pointerId);
+        }
+      };
+      container.addEventListener('pointerup', stopSliding);
+      container.addEventListener('pointercancel', stopSliding);
+      window.addEventListener('pointerup', stopSliding);
+      window.addEventListener('pointercancel', stopSliding);
+      container.addEventListener('pointermove', (e) => {
+        if (!isSliding) return;
+        setSliderPos(e.clientX);
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isSliding) return;
+        setSliderPos(e.clientX);
+      });
+    } else {
+      container.addEventListener('mousedown', (e) => {
+        isSliding = true;
+        setSliderPos(e.clientX);
+      });
+      window.addEventListener('mouseup', () => { isSliding = false; });
+      window.addEventListener('mousemove', (e) => {
+        if (!isSliding) return;
+        setSliderPos(e.clientX);
+      });
+      container.addEventListener('touchstart', (e) => {
+        isSliding = true;
+        setSliderPos(e.touches[0].clientX);
+      }, { passive: true });
+      window.addEventListener('touchend', () => { isSliding = false; });
+      container.addEventListener('touchmove', (e) => {
+        if (!isSliding) return;
+        setSliderPos(e.touches[0].clientX);
+      }, { passive: true });
+    }
+
+    container.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        applyPct(currentPct - 5);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        applyPct(currentPct + 5);
+      } else if (e.key === 'Home') {
+        e.preventDefault();
+        applyPct(5);
+      } else if (e.key === 'End') {
+        e.preventDefault();
+        applyPct(95);
+      }
     });
-
-    window.addEventListener('mouseup', () => { isSliding = false; });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!isSliding) return;
-      setSliderPos(e.clientX);
-    });
-
-    container.addEventListener('touchstart', (e) => {
-      isSliding = true;
-      setSliderPos(e.touches[0].clientX);
-    }, { passive: true });
-
-    window.addEventListener('touchend', () => { isSliding = false; });
-
-    container.addEventListener('touchmove', (e) => {
-      if (!isSliding) return;
-      setSliderPos(e.touches[0].clientX);
-    }, { passive: true });
   }
 
   /* ==========================================================================
@@ -740,16 +1048,25 @@ document.addEventListener('DOMContentLoaded', () => {
     const grid = document.getElementById('teachersGrid');
     if (!grid) return;
 
-    grid.innerHTML = TEACHERS_DATA.map(t => `
-      <div class="teacher-card">
-        <div class="teacher-photo-wrap">
-          <img class="teacher-photo" src="${t.photo}" alt="${t.name_ml}" loading="lazy" />
+    const teachers = typeof TEACHERS_DATA !== 'undefined' ? TEACHERS_DATA : [];
+    grid.innerHTML = teachers.map(t => {
+      const imgUrl = t.imageKey
+        ? resolveMedia(t.imageKey, 'full')
+        : (t.photo ? resolveMedia(t.photo, 'full') : resolveFallbackMedia('full'));
+      const title = t.name_ml || t.title_ml || 'ഗുരുവന്ദനം';
+      const role = t.role_ml || t.subtitle_ml || '';
+      const quote = t.quote_ml || t.desc_ml || '';
+      return `
+        <div class="teacher-card">
+          <div class="teacher-photo-wrap">
+            <img class="teacher-photo teacher-tribute-img" src="${escapeHtml(imgUrl)}" alt="${escapeHtml(title)}" data-year="2023" loading="lazy" onerror="this.onerror=null;this.src=getSvgFallback(this.alt, this.dataset.year)" />
+          </div>
+          <h4 class="teacher-name">${escapeHtml(title)}</h4>
+          <div class="teacher-role">${escapeHtml(role)}</div>
+          <p class="teacher-quote font-ml-hand">"${escapeHtml(quote)}"</p>
         </div>
-        <h4 class="teacher-name">${t.name_ml}</h4>
-        <div class="teacher-role">${t.role_ml}</div>
-        <p class="teacher-quote font-ml-hand">"${t.quote_ml}"</p>
-      </div>
-    `).join('');
+      `;
+    }).join('');
   }
 
   /* ==========================================================================
@@ -765,18 +1082,30 @@ document.addEventListener('DOMContentLoaded', () => {
     if (openBtn && modal) {
       openBtn.addEventListener('click', () => {
         modal.classList.add('active');
+        syncBodyModalLock();
       });
     }
 
     if (closeBtn && modal) {
       closeBtn.addEventListener('click', () => {
         modal.classList.remove('active');
+        syncBodyModalLock();
       });
     }
 
     if (modal) {
       modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('active');
+        if (e.target === modal) {
+          modal.classList.remove('active');
+          syncBodyModalLock();
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          modal.classList.remove('active');
+          syncBodyModalLock();
+        }
       });
     }
 
@@ -806,13 +1135,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
         state.memories.unshift(newMemory);
 
-        // Save custom memories
-        const savedCustom = JSON.parse(localStorage.getItem('mashithandu_memories') || '[]');
-        savedCustom.unshift(newMemory);
-        localStorage.setItem('mashithandu_memories', JSON.stringify(savedCustom));
+        // Save custom memories safely
+        try {
+          const savedCustom = JSON.parse(localStorage.getItem('mashithandu_memories') || '[]');
+          savedCustom.unshift(newMemory);
+          localStorage.setItem('mashithandu_memories', JSON.stringify(savedCustom));
+        } catch (err) {
+          showToast('Memory posted for this session (storage full)');
+        }
 
         form.reset();
         modal.classList.remove('active');
+        syncBodyModalLock();
         renderMemories();
         showToast('Your memory has been posted to Memory Wall! ❤️');
       });
@@ -853,17 +1187,17 @@ document.addEventListener('DOMContentLoaded', () => {
                 ${avatarSvg}
               </div>
               <div class="memory-author-info">
-                <span class="memory-author-name">${m.author_ml}</span>
-                <span class="memory-author-role">${m.role}</span>
+                <span class="memory-author-name">${escapeHtml(m.author_ml)}</span>
+                <span class="memory-author-role">${escapeHtml(m.role)}</span>
               </div>
             </div>
-            <span class="memory-date">${m.date}</span>
+            <span class="memory-date">${escapeHtml(m.date)}</span>
           </div>
-          <p class="memory-text">"${m.note_ml}"</p>
+          <p class="memory-text">"${escapeHtml(m.note_ml)}"</p>
           <div class="memory-card-footer">
-            <button class="btn-like-memory" data-id="${m.id}">
+            <button class="btn-like-memory" data-id="${escapeHtml(m.id)}">
               <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-              <span class="like-count">${m.likes}</span>
+              <span class="like-count">${Number(m.likes) || 0}</span>
             </button>
             <span class="memory-tag">Punkunnam Memories</span>
           </div>
@@ -887,8 +1221,54 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     Client-Side Photo Upload Modal (50+ Images Capacity)
+     Client-Side Photo Upload Modal (Downscaled + Quota-Safe)
      ========================================================================== */
+  function downscaleImageFile(file, maxDim = 1000, quality = 0.78) {
+    return new Promise((resolve) => {
+      const reader = new FileReader();
+      reader.onerror = () => resolve('');
+      reader.onload = (event) => {
+        const rawDataUrl = event.target.result;
+        const img = new Image();
+        img.onerror = () => resolve(rawDataUrl);
+        img.onload = () => {
+          let w = img.naturalWidth || img.width;
+          let h = img.naturalHeight || img.height;
+          if (!w || !h) {
+            resolve(rawDataUrl);
+            return;
+          }
+          if (w > maxDim || h > maxDim) {
+            const scale = maxDim / Math.max(w, h);
+            w = Math.round(w * scale);
+            h = Math.round(h * scale);
+          }
+          const offscreen = document.createElement('canvas');
+          offscreen.width = w;
+          offscreen.height = h;
+          const octx = offscreen.getContext('2d');
+          if (!octx) {
+            resolve(rawDataUrl);
+            return;
+          }
+          octx.drawImage(img, 0, 0, w, h);
+          let outUrl = '';
+          try {
+            outUrl = offscreen.toDataURL('image/webp', quality);
+            if (!outUrl || !outUrl.startsWith('data:image/webp')) {
+              outUrl = offscreen.toDataURL('image/jpeg', quality);
+            }
+          } catch (err) {
+            outUrl = rawDataUrl;
+          }
+          resolve(outUrl || rawDataUrl);
+        };
+        img.src = rawDataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   function initUploadModal() {
     const modal = document.getElementById('uploadModal');
     const openBtns = document.querySelectorAll('.btn-open-upload-modal');
@@ -896,46 +1276,62 @@ document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('uploadPhotoForm');
     const dropzone = document.getElementById('photoDropzone');
     const fileInput = document.getElementById('photoFileInput');
+    // Keep fileInput outside dropzone if older markup placed it inside so innerHTML updates never detach it
+    if (dropzone && fileInput && fileInput.parentElement === dropzone && dropzone.parentNode) {
+      fileInput.style.display = 'none';
+      dropzone.parentNode.insertBefore(fileInput, dropzone);
+    }
+    const dropzoneContent = document.getElementById('photoDropzoneContent') || dropzone;
+    const defaultDropzoneHtml = dropzoneContent ? dropzoneContent.innerHTML : '';
     let uploadedImageDataUrl = '';
+
+    const closeUploadModal = () => {
+      if (!modal) return;
+      modal.classList.remove('active');
+      syncBodyModalLock();
+    };
 
     openBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
+        if (!modal) return;
         modal.classList.add('active');
+        syncBodyModalLock();
       });
     });
 
     if (closeBtn && modal) {
-      closeBtn.addEventListener('click', () => {
-        modal.classList.remove('active');
-      });
+      closeBtn.addEventListener('click', closeUploadModal);
     }
 
     if (modal) {
       modal.addEventListener('click', (e) => {
-        if (e.target === modal) modal.classList.remove('active');
+        if (e.target === modal) closeUploadModal();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal.classList.contains('active')) {
+          closeUploadModal();
+        }
       });
     }
 
     if (dropzone && fileInput) {
       dropzone.addEventListener('click', () => fileInput.click());
 
-      fileInput.addEventListener('change', (e) => {
+      fileInput.addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (file) {
-          const reader = new FileReader();
-          reader.onload = (event) => {
-            uploadedImageDataUrl = event.target.result;
-            dropzone.innerHTML = `
-              <div style="font-weight:700; color:var(--mashi-green); font-family:var(--font-ml-sans);">
-                ✓ Selected: ${file.name}
-              </div>
-              <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">
-                Click again if you wish to change
-              </div>
-            `;
-          };
-          reader.readAsDataURL(file);
+          uploadedImageDataUrl = await downscaleImageFile(file, 1000, 0.78);
+          const target = document.getElementById('photoDropzoneContent') || dropzone;
+          target.innerHTML = `
+            <div style="font-weight:700; color:var(--mashi-green); font-family:var(--font-ml-sans);">
+              ✓ Selected: ${escapeHtml(file.name)}
+            </div>
+            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.25rem;">
+              Click again if you wish to change
+            </div>
+          `;
         }
       });
     }
@@ -947,7 +1343,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const year = parseInt(document.getElementById('photoYear').value, 10);
         const category = document.getElementById('photoCategory').value;
         const reunionId = document.getElementById('photoReunionSelect').value;
-        const venueMl = document.getElementById('photoVenueMl').value.trim() || 'Thrissur';
+        const venueMl = document.getElementById('photoVenueMl').value.trim() || 'GMHHS Punkunnam, Thrissur';
         const descMl = document.getElementById('photoDescMl').value.trim();
 
         if (!titleMl) {
@@ -955,31 +1351,52 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
+        const fallbackPath = (window.MEDIA_CONFIG && window.MEDIA_CONFIG.slots && window.MEDIA_CONFIG.slots.fallback) || '';
+        const resolvedFallback = resolveFallbackMedia('full');
+        const photoPath = uploadedImageDataUrl || fallbackPath || resolvedFallback;
+
         const newPhoto = {
           id: `custom_${Date.now()}`,
           title_ml: titleMl,
           title_en: titleMl,
           reunion: reunionId,
-          reunion_name_ml: 'New Reunion Photo',
+          reunion_name_ml: reunionId === 'r7' ? '7-ാം ഓണസംഗമം: മ്മടെ ഓണം 2023' : '8-ാം ഓണസംഗമം: ചിങ്ങനിലാവ് 2024',
           year: year || 2024,
           category: category,
           venue_ml: venueMl,
           desc_ml: descMl || '1991 batch nostalgic memory.',
           aspect: 'landscape',
-          image: uploadedImageDataUrl || 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80'
+          path: photoPath,
+          image: uploadedImageDataUrl || resolvedFallback
         };
 
         state.allPhotos.unshift(newPhoto);
+        state.visibleCount = PAGE_SIZE;
 
-        // Save to local storage
-        const savedCustom = JSON.parse(localStorage.getItem('mashithandu_custom_photos') || '[]');
-        savedCustom.unshift(newPhoto);
-        localStorage.setItem('mashithandu_custom_photos', JSON.stringify(savedCustom));
+        // Save to local storage safely (handle QuotaExceededError)
+        let storageWarning = false;
+        try {
+          const savedCustom = JSON.parse(localStorage.getItem('mashithandu_custom_photos') || '[]');
+          savedCustom.unshift(newPhoto);
+          localStorage.setItem('mashithandu_custom_photos', JSON.stringify(savedCustom));
+        } catch (err) {
+          storageWarning = true;
+        }
 
         form.reset();
-        modal.classList.remove('active');
+        if (fileInput) fileInput.value = '';
+        uploadedImageDataUrl = '';
+        const target = document.getElementById('photoDropzoneContent') || dropzone;
+        if (target && defaultDropzoneHtml) {
+          target.innerHTML = defaultDropzoneHtml;
+        }
+        closeUploadModal();
         applyFilters();
-        showToast('Photo added to gallery! 📸');
+        if (storageWarning) {
+          showToast('Photo added for this session (browser storage quota full)');
+        } else {
+          showToast('Photo added to gallery! 📸');
+        }
       });
     }
   }
@@ -1139,7 +1556,9 @@ document.addEventListener('DOMContentLoaded', () => {
     shareBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        const msg = encodeURIComponent(`*മഷിത്തണ്ട് (Mashithandu) - GMHHS പൂങ്കുന്നം 1991 ബാച്ച്*\nനമ്മുടെ പത്താം ക്ലാസ്സ് ഓർമ്മകളും 2017 മുതൽ നടന്ന 9 ഓണാഘോഷ സംഗമങ്ങളിലെ 50-ലധികം ചിത്രങ്ങളും ഇവിടെ കാണാം!\n\nനമ്മുടെ വെബ്സൈറ്റ് സന്ദർശിക്കൂ, പഴയ ഓർമ്മകൾ പങ്കുവെക്കൂ!`);
+        const totalPhotos = state.allPhotos.length || 1251;
+        const siteUrl = 'https://dhananjayn875.github.io/mashithandu/';
+        const msg = encodeURIComponent(`*മഷിത്തണ്ട് (Mashithandu) - GMHHS പൂങ്കുന്നം 1991 SSLC ബാച്ച്*\n2023 മ്മടെ ഓണം, 2024 ചിങ്ങനിലാവ് സംഗമങ്ങളിലെ ${totalPhotos.toLocaleString('en-US')} ഓർമ്മച്ചിത്രങ്ങളും സ്മൃതിത്താളുകളും ഇവിടെ കാണാം!\n\nസന്ദർശിക്കൂ: ${siteUrl}`);
         window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
       });
     });
@@ -1171,8 +1590,18 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // Resilient SVG Fallback for any photo taking time or offline
+function escapeXml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 function getSvgFallback(title, year) {
-  const safeTitle = (title || 'ഓർമ്മച്ചിത്രം').replace(/"/g, '&quot;');
-  const safeYear = year || '1991';
-  return `data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><rect width="600" height="450" fill="%231b4a32"/><rect x="20" y="20" width="560" height="410" fill="%23232c26" rx="12" stroke="%23c68a35" stroke-width="2"/><circle cx="300" cy="180" r="48" fill="%231b4a32" stroke="%2364b787" stroke-width="2"/><path d="M300 150 C290 170 300 190 300 210 M290 170 C310 175 315 190 300 200" stroke="%23a2dba9" stroke-width="3" fill="none"/><text x="300" y="260" font-family="sans-serif" font-size="20" font-weight="bold" fill="%23f7f7f2" text-anchor="middle">${safeTitle}</text><text x="300" y="295" font-family="sans-serif" font-size="14" fill="%23e7ad52" text-anchor="middle">GMHHS പൂങ്കുന്നം • ${safeYear}</text><text x="300" y="325" font-family="sans-serif" font-size="12" fill="%23a2dba9" text-anchor="middle">മഷിത്തണ്ട് സ്മൃതി ശേഖരം</text></svg>`;
+  const safeTitle = escapeXml(title || 'ഓർമ്മച്ചിത്രം');
+  const safeYear = escapeXml(year || '1991');
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><rect width="600" height="450" fill="#1b4a32"/><rect x="20" y="20" width="560" height="410" fill="#232c26" rx="12" stroke="#c68a35" stroke-width="2"/><circle cx="300" cy="180" r="48" fill="#1b4a32" stroke="#64b787" stroke-width="2"/><path d="M300 150 C290 170 300 190 300 210 M290 170 C310 175 315 190 300 200" stroke="#a2dba9" stroke-width="3" fill="none"/><text x="300" y="260" font-family="sans-serif" font-size="20" font-weight="bold" fill="#f7f7f2" text-anchor="middle">${safeTitle}</text><text x="300" y="295" font-family="sans-serif" font-size="14" fill="#e7ad52" text-anchor="middle">GMHHS പൂങ്കുന്നം • ${safeYear}</text><text x="300" y="325" font-family="sans-serif" font-size="12" fill="#a2dba9" text-anchor="middle">മഷിത്തണ്ട് സ്മൃതി ശേഖരം</text></svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }

@@ -1,19 +1,23 @@
 # മഷിത്തണ്ട് (Mashithandu)
 
-> **GMHHS Punkunnam 1991 SSLC Batch (Class 10) — 10 Reunions & Memories Website**
+> **GMHHS Punkunnam 1991 SSLC Batch (Class 10) — Onam Reunions (2023–2024) & 1,251-Photo Archive**
 
 A nostalgic, mobile-first digital sanctuary created for the 1991 Class 10 batch of Government Model Higher Secondary School, Punkunnam, Thrissur, Kerala.
 
 ## 🌟 Highlights
 - **Kerala Botanical Slate Aesthetic**: Deep mashi green, kasavu gold, warm parchment, and chalkboard slate.
-- **Interactive Magic Slate (മാന്ത്രിക സ്ലേറ്റും മഷിത്തണ്ടും)**: HTML5 chalkboard canvas that simulates erasing chalk with *Mashithandu* to reveal vintage class memories.
-- **10 Reunions Timeline (2014–2024)**: Milestone cards covering all 10 gatherings with dates, venues, and 1-tap gallery filtering.
-- **50+ Photo Gallery**: Filterable by reunions, vintage school days (1991), teachers, campus, and candid moments with touch-swipe lightbox and live search.
-- **Then & Now (1991 vs 2024)**: Interactive split slider comparing teenage school uniforms with reunion smiles.
-- **Teachers Tribute (ഗുരുവന്ദനം)**: Revered teachers of 1991 with quotes and tributes.
+- **Interactive Magic Slate (മാന്ത്രിക സ്ലേറ്റും മഷിത്തണ്ടും)**: HTML5 chalkboard canvas that simulates erasing chalk with *Mashithandu* to reveal the **Chinganilavu 2024** batch photo.
+- **Onam Reunions Timeline (2023–2024)**: Milestone cards covering **7th Onam Reunion: Mmade Onam 2023** (10 September 2023, 154 photos) and **8th Onam Reunion: Chinganilavu 2024** (22 September 2024, 1,097 photos) with 1-tap gallery filtering.
+- **1,251-Photo Deduplicated Gallery**: All 1,251 unique, SHA-256 deduplicated, EXIF-dated photos with 48-photo progressive pagination, masonry/grid modes, category & reunion filters (`r8`, `r7`, `teachers`, `campus`, `portrait`, `candid`), live search, and touch-swipe lightbox.
+- **Then & Now (2023 vs 2024)**: Interactive split slider comparing **Mmade Onam 2023** and **Chinganilavu 2024** official group portraits.
+- **Teachers Tribute (ഗുരുവന്ദനം)**: Real-photo tribute moments from the 2023 Onam stage felicitation and ceremonial lamp lighting.
 - **Memory Wall (സ്മൃതിത്താളുകൾ)**: Interactive guestbook with persistent local storage.
 - **ഓർമ്മ ഈണം**: Zero-dependency Web Audio school bell and pentatonic flute synthesizer.
 - **WhatsApp Sharing**: 1-click sharing pre-formatted for WhatsApp batch groups.
+
+## 🖼️ Media Pipeline & Cloud-Upgrade Readiness
+- **Source Build Script (`scripts/build_media.py`)**: Deduplicates source photographs by SHA-256 hash, preserves EXIF/event dates, auto-orients portraits, strips metadata bloat, and outputs web-optimized WebP tiers (`assets/media/thumb/`, `assets/media/full/`) plus the OpenGraph cover (`assets/media/og/mashithandu-og.jpg`) and `js/media-manifest.js`.
+- **Centralized Media Configuration (`js/media-config.js`)**: All static slots (`data-media-slot`) and dynamic gallery/reunion/tribute images resolve through `window.MEDIA_CONFIG.resolve()` / `resolveSlot()`. To migrate media assets to S3, Cloudflare R2, Cloudinary, or another CDN later, update only `MEDIA_CONFIG.baseUrl` in `js/media-config.js` — zero UI or template changes required.
 
 ## 🚀 Hosting Instructions
 This is a 100% static, zero-dependency site. You can host it immediately on:
