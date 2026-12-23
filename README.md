@@ -7,8 +7,8 @@ A nostalgic, mobile-first digital sanctuary created for the 1991 Class 10 batch 
 ## 🌟 Highlights
 - **Kerala Botanical Slate Aesthetic**: Deep mashi green, kasavu gold, warm parchment, and chalkboard slate.
 - **Interactive Magic Slate (മാന്ത്രിക സ്ലേറ്റും മഷിത്തണ്ടും)**: HTML5 chalkboard canvas that simulates erasing chalk with *Mashithandu* to reveal the **Chinganilavu 2024** batch photo.
-- **Onam Reunions Timeline (2023–2024)**: Milestone cards covering **7th Onam Reunion: Mmade Onam 2023** (10 September 2023, 31 curated moments) and **8th Onam Reunion: Chinganilavu 2024** (22 September 2024, 60 curated moments) with 1-tap gallery filtering.
-- **Curated Gallery (91 Unique Moments)**: Visually inspected, perceptually deduplicated group, event, teacher, campus, and celebration photos (no repeated burst variants, no solo/individual or couple photos on the front page, and warm natural titles with no raw camera filenames). Supports 48-photo progressive pagination, masonry/grid modes, filters, live search, and touch-swipe lightbox.
+- **Onam Reunions Timeline (2023–2024)**: Milestone cards covering **7th Onam Reunion: Mmade Onam 2023** (10 September 2023, 24 curated moments) and **8th Onam Reunion: Chinganilavu 2024** (22 September 2024, 41 curated moments) with 1-tap gallery filtering.
+- **Curated Gallery (65 Unique Moments)**: Visually inspected twice, perceptually deduplicated group, event, teacher, campus, and celebration photos (zero repeated burst/scene variants, zero solo/individual or couple photos, warm natural titles with no raw camera filenames). Supports 48-photo progressive pagination, masonry/grid modes, filters, live search, and touch-swipe lightbox.
 - **Then & Now (2023 vs 2024)**: Interactive split slider comparing **Mmade Onam 2023** and **Chinganilavu 2024** official group portraits.
 - **Teachers Tribute (ഗുരുവന്ദനം)**: Real-photo tribute moments from the 2023 Onam stage felicitation and ceremonial lamp lighting.
 - **Memory Wall (സ്മൃതിത്താളുകൾ)**: Interactive guestbook with persistent local storage.
