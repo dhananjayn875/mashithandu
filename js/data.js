@@ -75,13 +75,13 @@ const GALLERY_DATA = (window.MEDIA_MANIFEST || []).map(item => ({
   reunion_name_ml: item.reunion_name_ml || REUNION_TITLE_MAP[item.reunion] || "ഓണസംഗമം"
 }));
 
-// Preloaded nostalgic guestbook memories from classmates
+// Preloaded nostalgic anonymous memories
 const INITIAL_MEMORIES = [
   {
     id: "m1",
-    author_ml: "ഉണ്ണികൃഷ്ണൻ (പാച്ചൻ)",
-    author_en: "Unnikrishnan (Pachan)",
-    role: "Class Leader (1991)",
+    author_ml: "Anonymous",
+    author_en: "Anonymous",
+    role: "1991 Batch",
     avatar: "slate",
     date: "07 Sep 2025",
     note_ml: "34 വർഷങ്ങൾക്ക് മുൻപ് മാർച്ച് മാസത്തിൽ സ്കൂൾ വിട്ടിറങ്ങുമ്പോൾ കരഞ്ഞത് ഓർമ്മയുണ്ട്. പക്ഷേ 2017 മുതൽ നടന്ന ഈ ഓണാഘോഷ സംഗമങ്ങൾ തന്ന ആശ്വാസം വാക്കുകൾക്ക് അതീതമാണ്. നന്ദി മഷിത്തണ്ട് കൂട്ടുകാരെ!",
@@ -89,8 +89,8 @@ const INITIAL_MEMORIES = [
   },
   {
     id: "m2",
-    author_ml: "ഷീബ വർഗ്ഗീസ്",
-    author_en: "Sheeba Varghese",
+    author_ml: "Anonymous",
+    author_en: "Anonymous",
     role: "10-B",
     avatar: "inkpot",
     date: "11 Nov 2024",
@@ -99,8 +99,8 @@ const INITIAL_MEMORIES = [
   },
   {
     id: "m3",
-    author_ml: "മനോജ് കുമാർ (മണി)",
-    author_en: "Manoj Kumar (Mani)",
+    author_ml: "Anonymous",
+    author_en: "Anonymous",
     role: "Last Bench",
     avatar: "cycle",
     date: "12 Nov 2024",
@@ -109,8 +109,8 @@ const INITIAL_MEMORIES = [
   },
   {
     id: "m4",
-    author_ml: "ഗീത പി. നായർ",
-    author_en: "Geetha P. Nair",
+    author_ml: "Anonymous",
+    author_en: "Anonymous",
     role: "10-A",
     avatar: "bell",
     date: "12 Nov 2024",

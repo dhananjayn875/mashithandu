@@ -1111,13 +1111,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (form) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const author = document.getElementById('memoryAuthor').value.trim();
+        const author = document.getElementById('memoryAuthor').value.trim() || 'Anonymous';
         const role = document.getElementById('memoryRole').value.trim() || '1991 ബാച്ച്';
         const note = document.getElementById('memoryNote').value.trim();
         const avatar = document.getElementById('memoryAvatarSelect').value || 'slate';
 
-        if (!author || !note) {
-          alert('ദയവായി പേരും ഓർമ്മക്കുറിപ്പും നൽകുക');
+        if (!note) {
+          alert('ദയവായി ഓർമ്മക്കുറിപ്പ് നൽകുക');
           return;
         }
 
