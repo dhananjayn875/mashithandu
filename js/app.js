@@ -73,7 +73,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize UI Components
   initHeader();
-  initMagicSlate();
   initReunionsCarousel();
   initGallery();
   initLightbox();
@@ -497,7 +496,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ==========================================================================
-     Photo Gallery Engine (1,251 Photos + Paginated Rendering)
+     Photo Gallery Engine (Curated Unique Moments + Paginated Rendering)
      ========================================================================== */
   function initGallery() {
     const reunions = typeof REUNIONS_DATA !== 'undefined' ? REUNIONS_DATA : [];
@@ -1112,13 +1111,13 @@ document.addEventListener('DOMContentLoaded', () => {
     if (form) {
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const author = document.getElementById('memoryAuthor').value.trim();
+        const author = document.getElementById('memoryAuthor').value.trim() || 'Anonymous';
         const role = document.getElementById('memoryRole').value.trim() || '1991 ബാച്ച്';
         const note = document.getElementById('memoryNote').value.trim();
         const avatar = document.getElementById('memoryAvatarSelect').value || 'slate';
 
-        if (!author || !note) {
-          alert('ദയവായി പേരും ഓർമ്മക്കുറിപ്പും നൽകുക');
+        if (!note) {
+          alert('ദയവായി ഓർമ്മക്കുറിപ്പ് നൽകുക');
           return;
         }
 
@@ -1556,7 +1555,7 @@ document.addEventListener('DOMContentLoaded', () => {
     shareBtns.forEach(btn => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        const totalPhotos = state.allPhotos.length || 1251;
+        const totalPhotos = state.allPhotos.length || 91;
         const siteUrl = 'https://dhananjayn875.github.io/mashithandu/';
         const msg = encodeURIComponent(`*മഷിത്തണ്ട് (Mashithandu) - GMHHS പൂങ്കുന്നം 1991 SSLC ബാച്ച്*\n2023 മ്മടെ ഓണം, 2024 ചിങ്ങനിലാവ് സംഗമങ്ങളിലെ ${totalPhotos.toLocaleString('en-US')} ഓർമ്മച്ചിത്രങ്ങളും സ്മൃതിത്താളുകളും ഇവിടെ കാണാം!\n\nസന്ദർശിക്കൂ: ${siteUrl}`);
         window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
