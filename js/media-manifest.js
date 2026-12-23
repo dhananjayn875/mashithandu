@@ -1,6 +1,6 @@
 // Curated unique moments for Mashithandu (GMHHS Punkunnam 1991 SSLC Batch)
-// Visually inspected: 91 distinct group/event/campus/teacher photos (2024 Chinganilavu: 60, 2023 Mmade Onam: 31)
-// Zero burst duplicates, zero solo/individual portraits, zero couple photos, zero raw filenames.
+// Visually inspected twice: 65 distinct scenes (2024 Chinganilavu: 41, 2023 Mmade Onam: 24)
+// Zero burst/scene repeats, zero solos/individuals, zero couples/wives, zero raw camera filenames.
 window.MEDIA_MANIFEST = [
   {
     "id": 1,
@@ -158,23 +158,6 @@ window.MEDIA_MANIFEST = [
   {
     "id": 10,
     "slug": "moment-10",
-    "path": "2024/1b1a8923.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "13:22:09",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "ഓണസദ്യ — വാഴയിലയിലെ സ്നേഹം",
-    "title_en": "Onam Sadya on Banana Leaves",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "ചിങ്ങനിലാവ് 2024-ൽ ഒരുമിച്ചിരുന്ന് ആസ്വദിച്ച വിഭവസമൃദ്ധമായ ഓണസദ്യ."
-  },
-  {
-    "id": 11,
-    "slug": "moment-11",
     "path": "2024/1b1a9208.webp",
     "reunion": "r8",
     "year": 2024,
@@ -190,8 +173,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ചിങ്ങനിലാവ് 2024 ആഘോഷങ്ങൾക്ക് നിറം പകർന്ന ബാച്ച്മേറ്റ്സിന്റെ കൂട്ടനൃത്തം."
   },
   {
-    "id": 12,
-    "slug": "moment-12",
+    "id": 11,
+    "slug": "moment-11",
     "path": "2023/mg-0387.webp",
     "reunion": "r7",
     "year": 2023,
@@ -207,25 +190,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "നമ്മുടെ ഓർമ്മകൾ ഉറങ്ങുന്ന പൂങ്കുന്നം സ്കൂൾ മുറ്റവും കെട്ടിടവും."
   },
   {
-    "id": 13,
-    "slug": "moment-13",
-    "path": "2024/1b1a8112.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "09:14:32",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "പൂക്കളത്തിൽ അവസാന മിനുക്കുപണികൾ",
-    "title_en": "Finishing Touches on the Pookkalam",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "സ്നേഹത്തോടെ പൂക്കളം മനോഹരമാക്കുന്ന കൂട്ടുകാർ."
-  },
-  {
-    "id": 14,
-    "slug": "moment-14",
+    "id": 12,
+    "slug": "moment-12",
     "path": "2024/1b1a8127.webp",
     "reunion": "r8",
     "year": 2024,
@@ -241,25 +207,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "പൂർത്തിയായ പൂക്കളത്തിനടുത്ത് രാവിലത്തെ സൗഹൃദ ചിത്രം."
   },
   {
-    "id": 15,
-    "slug": "moment-15",
-    "path": "2024/1b1a8136.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "09:41:48",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "പൂക്കളത്തിന് ചുറ്റും കളിചിരികൾ",
-    "title_en": "Gathered Around the Pookkalam",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "ഓണപ്പൂക്കളത്തിന് ചുറ്റുമിരുന്ന് തമാശകളും ചിരിയും പങ്കുവെച്ച്."
-  },
-  {
-    "id": 16,
-    "slug": "moment-16",
+    "id": 13,
+    "slug": "moment-13",
     "path": "2024/1b1a8176.webp",
     "reunion": "r8",
     "year": 2024,
@@ -275,8 +224,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "കസവ് മുണ്ടും സാരിയും അണിഞ്ഞ് സ്കൂൾ മുറ്റത്ത് ഒന്നിച്ച കൂട്ടുകാർ."
   },
   {
-    "id": 17,
-    "slug": "moment-17",
+    "id": 14,
+    "slug": "moment-14",
     "path": "2024/1b1a8187.webp",
     "reunion": "r8",
     "year": 2024,
@@ -292,8 +241,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ചിങ്ങനിലാവ് 2024-ൽ ഒരേ നിറത്തിൽ തിളങ്ങിയ കൂട്ടുകാർ."
   },
   {
-    "id": 18,
-    "slug": "moment-18",
+    "id": 15,
+    "slug": "moment-15",
     "path": "2024/1b1a8182.webp",
     "reunion": "r8",
     "year": 2024,
@@ -309,8 +258,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "പഴയ ഓർമ്മകൾക്കിടയിൽ നിറഞ്ഞ ചിരിയോടെ ഒരു ഗ്രൂപ്പ് സെൽഫി."
   },
   {
-    "id": 19,
-    "slug": "moment-19",
+    "id": 16,
+    "slug": "moment-16",
     "path": "2024/1b1a8198.webp",
     "reunion": "r8",
     "year": 2024,
@@ -326,25 +275,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "സ്കൂൾ മുറ്റത്തെ തണലിൽ പഴയ തമാശകൾ അയവിറക്കുന്ന സുഹൃത്തുക്കൾ."
   },
   {
-    "id": 20,
-    "slug": "moment-20",
-    "path": "2024/1b1a8203.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "10:03:44",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "കണ്ടുമുട്ടിയപ്പോഴുള്ള സന്തോഷം",
-    "title_en": "Warm Greetings on Arrival",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "ഓണസംഗമത്തിനായി എത്തിയ കൂട്ടുകാരുടെ സ്നേഹനിമിഷങ്ങൾ."
-  },
-  {
-    "id": 21,
-    "slug": "moment-21",
+    "id": 17,
+    "slug": "moment-17",
     "path": "2024/1b1a8205.webp",
     "reunion": "r8",
     "year": 2024,
@@ -360,8 +292,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "കസവ് സാരിയിൽ സൗഹൃദം പുതുക്കുന്ന പെൺകൂട്ടായ്മ."
   },
   {
-    "id": 22,
-    "slug": "moment-22",
+    "id": 18,
+    "slug": "moment-18",
     "path": "2024/1b1a8223.webp",
     "reunion": "r8",
     "year": 2024,
@@ -377,8 +309,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "വേദിയിൽ ഒരുക്കിയ 1991 ബാച്ചിന്റെ ഫോട്ടോ ഫ്രെയിമുകളും ഉപഹാരങ്ങളും."
   },
   {
-    "id": 23,
-    "slug": "moment-23",
+    "id": 19,
+    "slug": "moment-19",
     "path": "2024/1b1a8225.webp",
     "reunion": "r8",
     "year": 2024,
@@ -394,8 +326,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ഓണാഘോഷത്തിനായി അണിഞ്ഞൊരുങ്ങിയ സ്കൂൾ ഓഡിറ്റോറിയം വേദി."
   },
   {
-    "id": 24,
-    "slug": "moment-24",
+    "id": 20,
+    "slug": "moment-20",
     "path": "2024/1b1a8216.webp",
     "reunion": "r8",
     "year": 2024,
@@ -411,25 +343,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ചിങ്ങനിലാവ് 2024 സംഗമത്തിന് തിരിതെളിയിച്ച തുടക്കം."
   },
   {
-    "id": 25,
-    "slug": "moment-25",
-    "path": "2024/1b1a8233.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "10:15:47",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "സദസ്സിലെ ആവേശം",
-    "title_en": "Audience Gathering in the Hall",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "പരിപാടി തുടങ്ങും മുമ്പ് ഹാൾ നിറയെ കൂട്ടുകാർ."
-  },
-  {
-    "id": 26,
-    "slug": "moment-26",
+    "id": 21,
+    "slug": "moment-21",
     "path": "2024/1b1a8236.webp",
     "reunion": "r8",
     "year": 2024,
@@ -445,8 +360,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ആഘോഷത്തിന്റെ ആവേശം പങ്കിടുന്ന മുൻനിര കൂട്ടുകാർ."
   },
   {
-    "id": 27,
-    "slug": "moment-27",
+    "id": 22,
+    "slug": "moment-22",
     "path": "2024/1b1a8248.webp",
     "reunion": "r8",
     "year": 2024,
@@ -462,8 +377,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "പൂങ്കുന്നം സ്കൂൾ ഹാൾ നിറച്ച 1991 ബാച്ചിന്റെ സാന്നിധ്യം."
   },
   {
-    "id": 28,
-    "slug": "moment-28",
+    "id": 23,
+    "slug": "moment-23",
     "path": "2024/1b1a8252.webp",
     "reunion": "r8",
     "year": 2024,
@@ -479,8 +394,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ഒരുമിച്ച് കൈനീട്ടി സൗഹൃദ പ്രതിജ്ഞ ചൊല്ലുന്ന നിമിഷം."
   },
   {
-    "id": 29,
-    "slug": "moment-29",
+    "id": 24,
+    "slug": "moment-24",
     "path": "2024/1b1a8258.webp",
     "reunion": "r8",
     "year": 2024,
@@ -496,25 +411,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "സദസ്സ് മുഴുവൻ എഴുന്നേറ്റുനിന്ന് ഏറ്റുചൊല്ലിയ സൗഹൃദ പ്രതിജ്ഞ."
   },
   {
-    "id": 30,
-    "slug": "moment-30",
-    "path": "2024/1b1a8269.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "10:23:47",
-    "category": "campus",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "ഒരുമയുടെ കരഘോഷം",
-    "title_en": "Batchmates Standing Together",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "ഹാളിൽ ഒരുമിച്ചു നിന്ന 1991 ബാച്ച് സുഹൃത്തുക്കൾ."
-  },
-  {
-    "id": 31,
-    "slug": "moment-31",
+    "id": 25,
+    "slug": "moment-25",
     "path": "2024/1b1a8289.webp",
     "reunion": "r8",
     "year": 2024,
@@ -530,8 +428,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ചിരിച്ചും കൈയടിച്ചും പരിപാടികൾ ആസ്വദിക്കുന്ന കൂട്ടുകാർ."
   },
   {
-    "id": 32,
-    "slug": "moment-32",
+    "id": 26,
+    "slug": "moment-26",
     "path": "2024/1b1a8292.webp",
     "reunion": "r8",
     "year": 2024,
@@ -547,8 +445,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "പഴയ ക്ലാസ്സ് മുറിയിൽ വീണ്ടും ഒന്നിച്ചിരുന്ന സുഹൃത്തുക്കൾ."
   },
   {
-    "id": 33,
-    "slug": "moment-33",
+    "id": 27,
+    "slug": "moment-27",
     "path": "2024/1b1a8297.webp",
     "reunion": "r8",
     "year": 2024,
@@ -564,8 +462,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "33 വർഷങ്ങൾക്ക് ശേഷം അതേ തടിബെഞ്ചുകളിൽ നിറഞ്ഞ ബാച്ച്മേറ്റ്സ്."
   },
   {
-    "id": 34,
-    "slug": "moment-34",
+    "id": 28,
+    "slug": "moment-28",
     "path": "2024/1b1a8319.webp",
     "reunion": "r8",
     "year": 2024,
@@ -581,25 +479,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "വേദിയിൽ കൂട്ടുകാരുടെ സാന്നിധ്യത്തിൽ ഉപഹാരം കൈമാറുമ്പോൾ."
   },
   {
-    "id": 35,
-    "slug": "moment-35",
-    "path": "2024/1b1a8328.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "10:37:03",
-    "category": "teachers",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "നിലവിളക്കിന് മുന്നിൽ ഒത്തുചേരൽ",
-    "title_en": "Gathered Around the Lamp",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "ചിങ്ങനിലാവ് 2024 വേദിയിലെ കൂട്ടായ്മ."
-  },
-  {
-    "id": 36,
-    "slug": "moment-36",
+    "id": 29,
+    "slug": "moment-29",
     "path": "2024/1b1a8345.webp",
     "reunion": "r8",
     "year": 2024,
@@ -615,25 +496,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "പരമ്പരാഗത വേഷത്തിൽ ഒന്നിച്ച് ദീപം തെളിയിക്കുന്ന കൂട്ടുകാർ."
   },
   {
-    "id": 37,
-    "slug": "moment-37",
-    "path": "2024/1b1a8363.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "10:42:34",
-    "category": "teachers",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "സ്മരണിക കൈമാറ്റം",
-    "title_en": "Memento Presentation on Stage",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "സംഘാടകരും സുഹൃത്തുക്കളും ചേർന്ന് ഉപഹാരം സമർപ്പിക്കുമ്പോൾ."
-  },
-  {
-    "id": 38,
-    "slug": "moment-38",
+    "id": 30,
+    "slug": "moment-30",
     "path": "2024/1b1a8377.webp",
     "reunion": "r8",
     "year": 2024,
@@ -649,25 +513,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "പഴയ സ്കൂൾ തമാശകൾ ഓർത്ത് ചിരിക്കുന്ന കൂട്ടുകാർ."
   },
   {
-    "id": 39,
-    "slug": "moment-39",
-    "path": "2024/1b1a8400.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "10:55:50",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "വേദിയിലെ പരിപാടി കണ്ട്",
-    "title_en": "Enjoying the Stage Moments",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "ശ്രദ്ധയോടെയും ചിരിയോടെയും സദസ്സിലിരിക്കുന്ന സുഹൃത്തുക്കൾ."
-  },
-  {
-    "id": 40,
-    "slug": "moment-40",
+    "id": 31,
+    "slug": "moment-31",
     "path": "2024/1b1a8404.webp",
     "reunion": "r8",
     "year": 2024,
@@ -683,8 +530,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "വേദിയിൽ സ്നേഹോപഹാരം ഏറ്റുവാങ്ങുന്ന നിമിഷം."
   },
   {
-    "id": 41,
-    "slug": "moment-41",
+    "id": 32,
+    "slug": "moment-32",
     "path": "2024/1b1a8417.webp",
     "reunion": "r8",
     "year": 2024,
@@ -700,8 +547,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ചിങ്ങനിലാവ് 2024 വേദിയിൽ കസവ് മുണ്ടിൽ നാലു കൂട്ടുകാർ."
   },
   {
-    "id": 42,
-    "slug": "moment-42",
+    "id": 33,
+    "slug": "moment-33",
     "path": "2024/1b1a8464.webp",
     "reunion": "r8",
     "year": 2024,
@@ -717,25 +564,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ഓരോ കലാപരിപാടിയെയും നിറഞ്ഞ കൈയടിയോടെ വരവേറ്റ്."
   },
   {
-    "id": 43,
-    "slug": "moment-43",
-    "path": "2024/1b1a8520.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "11:19:49",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "ആസ്വാദനത്തിന്റെ നിമിഷങ്ങൾ",
-    "title_en": "Women Enjoying the Performances",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "വേദിയിലെ പാട്ടും തമാശകളും ആസ്വദിക്കുന്ന പെൺകൂട്ടായ്മ."
-  },
-  {
-    "id": 44,
-    "slug": "moment-44",
+    "id": 34,
+    "slug": "moment-34",
     "path": "2024/1b1a8577.webp",
     "reunion": "r8",
     "year": 2024,
@@ -751,59 +581,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "പഴയ കൂട്ടുകാർക്ക് പ്രോത്സാഹനം നൽകി കൈയടിക്കുന്ന സദസ്സ്."
   },
   {
-    "id": 45,
-    "slug": "moment-45",
-    "path": "2024/1b1a8611.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "11:46:04",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "ക്ലാസ്സ് മുറിയിലെ കളിചിരികൾ",
-    "title_en": "Shared Smiles in the Hall",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "പഴയ സ്കൂൾ ദിനങ്ങളെ അനുസ്മരിപ്പിക്കുന്ന സൗഹൃദ നിമിഷം."
-  },
-  {
-    "id": 46,
-    "slug": "moment-46",
-    "path": "2024/1b1a8657.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "11:55:03",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "സന്തോഷത്തോടെയുള്ള പ്രോത്സാഹനം",
-    "title_en": "Enthusiastic Applause",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "വേദിയിലെ പ്രകടനങ്ങൾക്ക് ഹൃദയം നിറഞ്ഞ കൈയടി."
-  },
-  {
-    "id": 47,
-    "slug": "moment-47",
-    "path": "2024/1b1a8694.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "12:09:08",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "മുൻനിരയിലെ സൗഹൃദ സദസ്സ്",
-    "title_en": "Front Row Friends Together",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "ആഘോഷത്തിന്റെ ഓരോ നിമിഷവും ആസ്വദിക്കുന്ന സുഹൃത്തുക്കൾ."
-  },
-  {
-    "id": 48,
-    "slug": "moment-48",
+    "id": 35,
+    "slug": "moment-35",
     "path": "2024/1b1a8704.webp",
     "reunion": "r8",
     "year": 2024,
@@ -819,8 +598,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "പഴയ ക്ലാസ്സ് മുറിയുടെ അന്തരീക്ഷത്തിൽ കൂട്ടുകാർ."
   },
   {
-    "id": 49,
-    "slug": "moment-49",
+    "id": 36,
+    "slug": "moment-36",
     "path": "2024/1b1a8709.webp",
     "reunion": "r8",
     "year": 2024,
@@ -836,8 +615,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ചിങ്ങനിലാവ് 2024-ൽ ആവേശം പകർന്ന ഓണക്കളികൾ."
   },
   {
-    "id": 50,
-    "slug": "moment-50",
+    "id": 37,
+    "slug": "moment-37",
     "path": "2024/1b1a8730.webp",
     "reunion": "r8",
     "year": 2024,
@@ -853,59 +632,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "സദസ്സിനെ ചിരിപ്പിച്ച രസകരമായ വേദിയിലെ മത്സരങ്ങൾ."
   },
   {
-    "id": 51,
-    "slug": "moment-51",
-    "path": "2024/1b1a8753.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "12:37:06",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "മത്സരാർത്ഥികളുടെ നിര",
-    "title_en": "Lined Up for Onam Games",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "ഓണക്കളികളിൽ പങ്കെടുക്കാൻ ആവേശത്തോടെ അണിനിരന്നവർ."
-  },
-  {
-    "id": 52,
-    "slug": "moment-52",
-    "path": "2024/1b1a8794.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "12:45:02",
-    "category": "campus",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "ചിരിയിൽ മുങ്ങിയ ഓഡിറ്റോറിയം",
-    "title_en": "Hall Bursting with Laughter",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "രസകരമായ മത്സരങ്ങൾ കണ്ട് പൊട്ടിച്ചിരിക്കുന്ന സദസ്സ്."
-  },
-  {
-    "id": 53,
-    "slug": "moment-53",
-    "path": "2024/1b1a8806.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "12:46:43",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "വേദിയിലെ ടീം മത്സരം",
-    "title_en": "Lively Team Game on Stage",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "കൂട്ടുകാർ ഒരുമിച്ച് പങ്കെടുത്ത ആവേശകരമായ കളി."
-  },
-  {
-    "id": 54,
-    "slug": "moment-54",
+    "id": 38,
+    "slug": "moment-38",
     "path": "2024/1b1a8830.webp",
     "reunion": "r8",
     "year": 2024,
@@ -921,25 +649,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "സംഗീതത്തിന്റെ താളത്തിൽ ലയിച്ചിരുന്ന കൂട്ടുകാർ."
   },
   {
-    "id": 55,
-    "slug": "moment-55",
-    "path": "2024/1b1a8904.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "13:10:48",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "മേശയ്ക്കു ചുറ്റുമുള്ള മത്സരം",
-    "title_en": "Group Table Game",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "സംഘങ്ങളായി പങ്കെടുത്ത കളിചിരി മത്സരം."
-  },
-  {
-    "id": 56,
-    "slug": "moment-56",
+    "id": 39,
+    "slug": "moment-39",
     "path": "2024/1b1a8906.webp",
     "reunion": "r8",
     "year": 2024,
@@ -955,8 +666,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "വേദിയിൽ ആവേശത്തോടെ മത്സരത്തിൽ പങ്കെടുക്കുന്ന കൂട്ടുകാർ."
   },
   {
-    "id": 57,
-    "slug": "moment-57",
+    "id": 40,
+    "slug": "moment-40",
     "path": "2024/1b1a8920.webp",
     "reunion": "r8",
     "year": 2024,
@@ -972,8 +683,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "വാഴയിലയിൽ വിളമ്പിയ രുചികരമായ ഓണസദ്യ."
   },
   {
-    "id": 58,
-    "slug": "moment-58",
+    "id": 41,
+    "slug": "moment-41",
     "path": "2024/1b1a8989.webp",
     "reunion": "r8",
     "year": 2024,
@@ -989,8 +700,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "വരിവരിയായി ഇരുന്ന് ഓണസദ്യ ആസ്വദിക്കുന്ന കൂട്ടുകാർ."
   },
   {
-    "id": 59,
-    "slug": "moment-59",
+    "id": 42,
+    "slug": "moment-42",
     "path": "2024/1b1a9002.webp",
     "reunion": "r8",
     "year": 2024,
@@ -1006,8 +717,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ചിരിയോടെ പായസവും കൂട്ടുകറികളും വിളമ്പുന്ന സ്നേഹം."
   },
   {
-    "id": 60,
-    "slug": "moment-60",
+    "id": 43,
+    "slug": "moment-43",
     "path": "2024/1b1a9113.webp",
     "reunion": "r8",
     "year": 2024,
@@ -1023,25 +734,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ചിങ്ങനിലാവ് 2024 വേദിയിലെ സ്നേഹോപഹാര സമർപ്പണം."
   },
   {
-    "id": 61,
-    "slug": "moment-61",
-    "path": "2024/1b1a9177.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "14:59:02",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "കൂട്ടുകാരുടെ നൃത്തച്ചുവടുകൾ",
-    "title_en": "Friends Dancing Together",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "വേദിയിൽ താളം ചവിട്ടിയ ബാച്ച്മേറ്റ്സിന്റെ നൃത്തം."
-  },
-  {
-    "id": 62,
-    "slug": "moment-62",
+    "id": 44,
+    "slug": "moment-44",
     "path": "2024/1b1a9183.webp",
     "reunion": "r8",
     "year": 2024,
@@ -1057,8 +751,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "കൈകൾ ഉയർത്തി പാട്ടിന്റെ താളത്തിൽ ആടുന്ന സദസ്സ്."
   },
   {
-    "id": 63,
-    "slug": "moment-63",
+    "id": 45,
+    "slug": "moment-45",
     "path": "2024/1b1a9226.webp",
     "reunion": "r8",
     "year": 2024,
@@ -1074,8 +768,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "സദസ്സിനെ ചിരിപ്പിച്ച കൂട്ടുകാരുടെ വേദിയിലെ പ്രകടനം."
   },
   {
-    "id": 64,
-    "slug": "moment-64",
+    "id": 46,
+    "slug": "moment-46",
     "path": "2024/1b1a9231.webp",
     "reunion": "r8",
     "year": 2024,
@@ -1091,25 +785,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "സംഗമത്തിന്റെ സമാപനത്തിൽ എല്ലാവരും വട്ടത്തിലിരുന്ന് ഓർമ്മകൾ പങ്കുവെച്ചു."
   },
   {
-    "id": 65,
-    "slug": "moment-65",
-    "path": "2024/1b1a9256.webp",
-    "reunion": "r8",
-    "year": 2024,
-    "date": "22 September 2024",
-    "time": "15:35:47",
-    "category": "campus",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "സമാപന സൗഹൃദ കൂട്ടായ്മ",
-    "title_en": "Closing Batch Discussion",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "അടുത്ത സംഗമത്തിന്റെ പ്രതീക്ഷയോടെയുള്ള ഒത്തുചേരൽ."
-  },
-  {
-    "id": 66,
-    "slug": "moment-66",
+    "id": 47,
+    "slug": "moment-47",
     "path": "2023/mg-0357.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1125,8 +802,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ബാനറും പൂന്തോട്ടവുമായി സംഗമത്തിനെത്തിയ കൂട്ടുകാരെ വരവേറ്റ കവാടം."
   },
   {
-    "id": 67,
-    "slug": "moment-67",
+    "id": 48,
+    "slug": "moment-48",
     "path": "2023/mg-0383.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1142,25 +819,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "മ്മടെ ഓണം 2023-ൽ സ്കൂൾ വരാന്തയിലെ സൗഹൃദ ഫോട്ടോ."
   },
   {
-    "id": 68,
-    "slug": "moment-68",
-    "path": "2023/mg-0372.webp",
-    "reunion": "r7",
-    "year": 2023,
-    "date": "10 September 2023",
-    "time": "11:01:47",
-    "category": "teachers",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "ഗുരുനാഥന്മാരുമായി സ്നേഹസംഭാഷണം",
-    "title_en": "Catching Up with Teachers",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "വർഷങ്ങൾക്കിപ്പുറം പ്രിയ അധ്യാപകരോടൊപ്പം സന്തോഷം പങ്കുവെച്ച്."
-  },
-  {
-    "id": 69,
-    "slug": "moment-69",
+    "id": 49,
+    "slug": "moment-49",
     "path": "2023/mg-0376.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1176,8 +836,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "അധ്യാപികയുടെ അനുഗ്രഹവും സ്നേഹവും ഏറ്റുവാങ്ങുന്ന നിമിഷം."
   },
   {
-    "id": 70,
-    "slug": "moment-70",
+    "id": 50,
+    "slug": "moment-50",
     "path": "2023/mg-0379.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1193,8 +853,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "സ്കൂൾ കാലത്തെ കഥകൾ പങ്കുവെക്കുന്ന പ്രിയ ഗുരുനാഥന്മാർ."
   },
   {
-    "id": 71,
-    "slug": "moment-71",
+    "id": 51,
+    "slug": "moment-51",
     "path": "2023/mg-0390.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1210,8 +870,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ചടങ്ങിന് മുമ്പ് അധ്യാപകരോടൊപ്പം ഒന്നിച്ചിരിക്കുന്ന കൂട്ടുകാർ."
   },
   {
-    "id": 72,
-    "slug": "moment-72",
+    "id": 52,
+    "slug": "moment-52",
     "path": "2023/mg-0391.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1227,25 +887,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ചടങ്ങുകൾക്കായി ആവേശത്തോടെ കാത്തിരിക്കുന്ന കൂട്ടുകാർ."
   },
   {
-    "id": 73,
-    "slug": "moment-73",
-    "path": "2023/mg-0394.webp",
-    "reunion": "r7",
-    "year": 2023,
-    "date": "10 September 2023",
-    "time": "11:55:19",
-    "category": "teachers",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "അധ്യാപകരും ശിഷ്യരും ഒന്നിച്ച്",
-    "title_en": "Teachers & Alumni Seated Together",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "മ്മടെ ഓണം 2023 സദസ്സിൽ ഒരുമിച്ച് ഇരിക്കുന്ന ഗുരുശിഷ്യർ."
-  },
-  {
-    "id": 74,
-    "slug": "moment-74",
+    "id": 53,
+    "slug": "moment-53",
     "path": "2023/mg-0395.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1261,8 +904,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "1991 ബാച്ചിന്റെ പ്രിയപ്പെട്ട അധ്യാപകർ മുൻനിരയിൽ."
   },
   {
-    "id": 75,
-    "slug": "moment-75",
+    "id": 54,
+    "slug": "moment-54",
     "path": "2023/mg-0398.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1278,8 +921,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "മ്മടെ ഓണം 2023-ന് മംഗളകരമായ തുടക്കം."
   },
   {
-    "id": 76,
-    "slug": "moment-76",
+    "id": 55,
+    "slug": "moment-55",
     "path": "2023/mg-0402.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1295,8 +938,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ഹാളിൽ മുഴുവൻ എഴുന്നേറ്റുനിന്ന് ചൊല്ലിയ പ്രതിജ്ഞ."
   },
   {
-    "id": 77,
-    "slug": "moment-77",
+    "id": 56,
+    "slug": "moment-56",
     "path": "2023/mg-0418.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1312,25 +955,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "മ്മടെ ഓണം 2023 പ്രധാന വേദിയിൽ പ്രിയ ഗുരുനാഥന്മാർ."
   },
   {
-    "id": 78,
-    "slug": "moment-78",
-    "path": "2023/mg-0426.webp",
-    "reunion": "r7",
-    "year": 2023,
-    "date": "10 September 2023",
-    "time": "12:14:42",
-    "category": "teachers",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "ഒന്നിച്ച് ദീപം തെളിയിച്ച്",
-    "title_en": "Lighting the Lamp Together",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "അധ്യാപകരും പൂർവ്വവിദ്യാർത്ഥികളും ചേർന്ന് നിലവിളക്ക് തെളിയിച്ചു."
-  },
-  {
-    "id": 79,
-    "slug": "moment-79",
+    "id": 57,
+    "slug": "moment-57",
     "path": "2023/mg-0433.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1346,8 +972,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "സ്കൂൾ ഹാളിൽ നിറഞ്ഞിരുന്ന 1991 ബാച്ച് സുഹൃത്തുക്കൾ."
   },
   {
-    "id": 80,
-    "slug": "moment-80",
+    "id": 58,
+    "slug": "moment-58",
     "path": "2023/mg-0443.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1363,25 +989,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "പരിപാടികൾ ആസ്വദിക്കുന്ന കൂട്ടുകാരുടെ മുഖങ്ങൾ."
   },
   {
-    "id": 81,
-    "slug": "moment-81",
-    "path": "2023/mg-0444.webp",
-    "reunion": "r7",
-    "year": 2023,
-    "date": "10 September 2023",
-    "time": "12:35:42",
-    "category": "campus",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "ആവേശം നിറഞ്ഞ സദസ്സ്",
-    "title_en": "Packed Rows of Attendees",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "കുടുംബാംഗങ്ങളും കൂട്ടുകാരും ചേർന്ന് സജീവമായ ഹാൾ."
-  },
-  {
-    "id": 82,
-    "slug": "moment-82",
+    "id": 59,
+    "slug": "moment-59",
     "path": "2023/mg-0472.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1397,25 +1006,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "വേദിയിൽ അധ്യാപകന് സ്നേഹോപഹാരം നൽകുമ്പോൾ."
   },
   {
-    "id": 83,
-    "slug": "moment-83",
-    "path": "2023/mg-0514.webp",
-    "reunion": "r7",
-    "year": 2023,
-    "date": "10 September 2023",
-    "time": "13:46:03",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "ക്ലാസ്സ് മുറിയിലെ സൗഹൃദ നിമിഷം",
-    "title_en": "Relaxing Together in the Hall",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "പരിപാടികൾക്കിടയിൽ പഴയ കൂട്ടുകാരുടെ സൗഹൃദ സല്ലാപം."
-  },
-  {
-    "id": 84,
-    "slug": "moment-84",
+    "id": 60,
+    "slug": "moment-60",
     "path": "2023/mg-0517.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1431,25 +1023,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "എല്ലാവർക്കും സ്നേഹത്തോടെ ഉച്ചഭക്ഷണം വിളമ്പുന്ന കൂട്ടുകാർ."
   },
   {
-    "id": 85,
-    "slug": "moment-85",
-    "path": "2023/mg-0522.webp",
-    "reunion": "r7",
-    "year": 2023,
-    "date": "10 September 2023",
-    "time": "14:01:38",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "തടിബെഞ്ചിലിരുന്ന് കൂട്ടായ ഊണ്",
-    "title_en": "Lunch Together on Classroom Benches",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "വീണ്ടും സ്കൂൾ കാലം പോലെ ഒരുമിച്ചിരുന്ന് ഉണ്ണുന്ന കൂട്ടുകാർ."
-  },
-  {
-    "id": 86,
-    "slug": "moment-86",
+    "id": 61,
+    "slug": "moment-61",
     "path": "2023/mg-0523.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1465,25 +1040,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ഭക്ഷണത്തിനൊപ്പം പഴയ ഓർമ്മകളും പങ്കുവെച്ച്."
   },
   {
-    "id": 87,
-    "slug": "moment-87",
-    "path": "2023/mg-0524.webp",
-    "reunion": "r7",
-    "year": 2023,
-    "date": "10 September 2023",
-    "time": "14:02:05",
-    "category": "candid",
-    "aspect": "landscape",
-    "w": 1200,
-    "h": 800,
-    "title_ml": "വിരുന്ന് കൗണ്ടറിലെ തിരക്ക്",
-    "title_en": "Festive Serving Counter Buzz",
-    "venue_ml": "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    "desc_ml": "സഹകരണത്തോടെ ഓണവിരുന്ന് ഒരുക്കുന്ന കൂട്ടുകാർ."
-  },
-  {
-    "id": 88,
-    "slug": "moment-88",
+    "id": 62,
+    "slug": "moment-62",
     "path": "2023/mg-0525.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1499,8 +1057,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "പ്രിയ ഗുരുനാഥന്മാർക്കൊപ്പം ഉച്ചഭക്ഷണം കഴിക്കുന്ന സന്തോഷം."
   },
   {
-    "id": 89,
-    "slug": "moment-89",
+    "id": 63,
+    "slug": "moment-63",
     "path": "2023/mg-0527.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1516,8 +1074,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "കുട്ടികളും കൂട്ടുകാരും ഒരുമിച്ച ആഹ്ലാദകരമായ ഭക്ഷണവേള."
   },
   {
-    "id": 90,
-    "slug": "moment-90",
+    "id": 64,
+    "slug": "moment-64",
     "path": "2023/mg-0567.webp",
     "reunion": "r7",
     "year": 2023,
@@ -1533,8 +1091,8 @@ window.MEDIA_MANIFEST = [
     "desc_ml": "ഉച്ചയ്ക്കു ശേഷം വട്ടത്തിലിരുന്ന് പഴയ ഓർമ്മകൾ പങ്കിട്ട വേള."
   },
   {
-    "id": 91,
-    "slug": "moment-91",
+    "id": 65,
+    "slug": "moment-65",
     "path": "2023/mg-0571.webp",
     "reunion": "r7",
     "year": 2023,
