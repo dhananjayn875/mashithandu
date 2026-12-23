@@ -73,7 +73,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Initialize UI Components
   initHeader();
-  initMagicSlate();
   initReunionsCarousel();
   initGallery();
   initLightbox();
