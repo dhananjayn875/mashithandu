@@ -1,6 +1,6 @@
 // Gallery, Reunion, Teacher Tribute, and Memory Wall Data for Mashithandu
 // GMHHS Punkunnam 1991 SSLC Batch (Class 10)
-// Backed by 1,251 deduplicated real photos in window.MEDIA_MANIFEST (2023–2024 Onam Reunions)
+// Backed by 91 curated, visually verified group & reunion photos in window.MEDIA_MANIFEST (2023–2024 Onam Reunions)
 
 const REUNIONS_DATA = [
   {
@@ -15,8 +15,8 @@ const REUNIONS_DATA = [
     date: "22 September 2024",
     attendees: "1991 SSLC Batch & Family",
     highlights: "ചിങ്ങനിലാവ് 2024 ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ, കലാപരിപാടികൾ, പഴയ സ്കൂൾ മുറ്റത്തെ ഒത്തുചേരൽ",
-    count: 1097,
-    coverKey: "2024/15x8-chinganilavu-2024.webp"
+    count: 60,
+    coverKey: "2024/1b1a9036.webp"
   },
   {
     id: "r7",
@@ -30,8 +30,8 @@ const REUNIONS_DATA = [
     date: "10 September 2023",
     attendees: "1991 SSLC Batch & Teachers",
     highlights: "ഗുരുവന്ദനം, നിലവിളക്ക് തെളിയിക്കൽ, മ്മടെ ഓണം 2023 മെഗാ ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ",
-    count: 154,
-    coverKey: "2023/15x8-mmade-onam-2023.webp"
+    count: 31,
+    coverKey: "2023/mg-0552.webp"
   }
 ];
 
@@ -43,25 +43,25 @@ const TEACHERS_DATA = [
     role_ml: "മ്മടെ ഓണം 2023 • വേദി ഉദ്ഘാടനം",
     role_en: "Mmade Onam 2023 • Stage Inauguration",
     quote_ml: "അക്ഷരവെളിച്ചം പകർന്ന പ്രിയ ഗുരുനാഥന്മാർക്കൊപ്പം പൂങ്കുന്നം സ്കൂൾ വേദിയിൽ ദീപം തെളിയിച്ച ധന്യനിമിഷം.",
-    imageKey: "2023/mg-0431.webp"
+    imageKey: "2023/mg-0423.webp"
   },
   {
     id: "t2",
+    name_ml: "അധ്യാപകർക്ക് സ്മരണിക സമർപ്പണം",
+    name_en: "Honoring Teachers with Souvenir",
+    role_ml: "മ്മടെ ഓണം 2023 • ആദരവ് സമ്മേളനം",
+    role_en: "Mmade Onam 2023 • Felicitation Ceremony",
+    quote_ml: "വർഷങ്ങൾക്കിപ്പുറവും അധ്യാപകരുടെ അനുഗ്രഹവും സ്നേഹവും ഏറ്റുവാങ്ങി മഷിത്തണ്ട് സ്മരണികയുമായി 1991 ബാച്ച്.",
+    imageKey: "2023/mg-0463.webp"
+  },
+  {
+    id: "t3",
     name_ml: "ഗുരുനാഥന്മാർക്കൊപ്പം സ്നേഹസംഗമം",
     name_en: "Batchmates & Teachers Official Gathering",
     role_ml: "മ്മടെ ഓണം 2023 • ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
     role_en: "Mmade Onam 2023 • GMHHS Punkunnam",
-    quote_ml: "വർഷങ്ങൾക്കിപ്പുറവും അധ്യാപകരുടെ അനുഗ്രഹവും സ്നേഹവും ഏറ്റുവാങ്ങി 1991 ബാച്ച് ഒന്നിച്ചപ്പോൾ.",
-    imageKey: "2023/15x8-mmade-onam-2023.webp"
-  },
-  {
-    id: "t3",
-    name_ml: "ഗുരുവന്ദന വേദിയിലെ ഓർമ്മകൾ",
-    name_en: "Teachers Tribute & Blessings on Stage",
-    role_ml: "മ്മടെ ഓണം 2023 • ആദരവ് സമ്മേളനം",
-    role_en: "Mmade Onam 2023 • Felicitation Ceremony",
-    quote_ml: "പഠിപ്പിച്ച പാഠങ്ങൾക്കപ്പുറം ജീവിതമൂല്യങ്ങൾ പകർന്നുനൽകിയ പ്രിയ അധ്യാപകർക്ക് ശിഷ്യരുടെ ആദരം.",
-    imageKey: "2023/mg-0362.webp"
+    quote_ml: "പഠിപ്പിച്ച പാഠങ്ങൾക്കപ്പുറം ജീവിതമൂല്യങ്ങൾ പകർന്നുനൽകിയ പ്രിയ അധ്യാപകരോടൊപ്പമുള്ള ഓർമ്മച്ചിത്രം.",
+    imageKey: "2023/mg-0552.webp"
   }
 ];
 
