@@ -10,13 +10,13 @@ window.MEDIA_CONFIG = {
     og: 'og'
   },
   slots: {
-    heroSlateReveal: '2024/15x8-chinganilavu-2024.webp',
-    thenBefore: '2023/15x8-mmade-onam-2023.webp',
-    thenAfter: '2024/15x8-chinganilavu-2024.webp',
-    teachersLamp: '2023/mg-0431.webp',
-    teachersGroup: '2023/15x8-mmade-onam-2023.webp',
-    teachersHeritage: '2023/mg-0362.webp',
-    fallback: '2023/15x8-mmade-onam-2023.webp'
+    heroSlateReveal: '2024/1b1a9036.webp',
+    thenBefore: '2023/mg-0552.webp',
+    thenAfter: '2024/1b1a9036.webp',
+    teachersLamp: '2023/mg-0423.webp',
+    teachersGroup: '2023/mg-0463.webp',
+    teachersHeritage: '2023/mg-0552.webp',
+    fallback: '2024/1b1a9036.webp'
   },
   resolve(relPath, variant = 'full') {
     if (!relPath) return '';
