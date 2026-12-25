@@ -1,6 +1,6 @@
 // Gallery, Reunion, Teacher Tribute, and Memory Wall Data for Mashithandu
 // GMHHS Punkunnam 1991 SSLC Batch (Class 10)
-// Backed by 65 curated, visually verified unique scenes in window.MEDIA_MANIFEST (2023–2024 Onam Reunions)
+// Backed by 419 curated, visually verified distinct moments in window.MEDIA_MANIFEST (2023–2024 Onam Reunions)
 
 const REUNIONS_DATA = [
   {
@@ -15,7 +15,7 @@ const REUNIONS_DATA = [
     date: "22 September 2024",
     attendees: "1991 SSLC Batch & Family",
     highlights: "ചിങ്ങനിലാവ് 2024 ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ, കലാപരിപാടികൾ, പഴയ സ്കൂൾ മുറ്റത്തെ ഒത്തുചേരൽ",
-    count: 41,
+    count: 323,
     coverKey: "2024/1b1a9036.webp"
   },
   {
@@ -30,7 +30,7 @@ const REUNIONS_DATA = [
     date: "10 September 2023",
     attendees: "1991 SSLC Batch & Teachers",
     highlights: "ഗുരുവന്ദനം, നിലവിളക്ക് തെളിയിക്കൽ, മ്മടെ ഓണം 2023 മെഗാ ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ",
-    count: 24,
+    count: 96,
     coverKey: "2023/mg-0552.webp"
   }
 ];
