@@ -11,8 +11,8 @@ window.MEDIA_CONFIG = {
   },
   slots: {
     heroSlateReveal: '2024/1b1a9036.webp',
-    thenBefore: '2023/mg-0552.webp',
-    thenAfter: '2024/1b1a9036.webp',
+    thenBefore: '1991/batch-1991.webp',
+    thenAfter: '2023/mg-0552.webp',
     teachersLamp: '2023/mg-0423.webp',
     teachersGroup: '2023/mg-0463.webp',
     teachersHeritage: '2023/mg-0552.webp',

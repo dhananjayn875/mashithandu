@@ -9,7 +9,7 @@ A nostalgic, mobile-first digital sanctuary created for the 1991 Class 10 batch 
 - **Interactive Magic Slate (മാന്ത്രിക സ്ലേറ്റും മഷിത്തണ്ടും)**: HTML5 chalkboard canvas that simulates erasing chalk with *Mashithandu* to reveal the **Chinganilavu 2024** batch photo.
 - **Onam Reunions Timeline (2023–2024)**: Milestone cards covering **7th Onam Reunion: Mmade Onam 2023** (10 September 2023, 96 curated moments) and **8th Onam Reunion: Chinganilavu 2024** (22 September 2024, 323 curated moments) with 1-tap gallery filtering.
 - **Curated Gallery (419 Distinct Moments)**: Visually inspected across all 624 clusters to include the maximum variety of unique moments, groups, different faces, stage programs, Onam games, sadya feasts, and general committee meetings (zero burst repeats, warm natural titles with no raw camera filenames). Supports 48-photo progressive pagination, masonry/grid modes, filters, live search, and touch-swipe lightbox.
-- **Then & Now (2023 vs 2024)**: Interactive split slider comparing **Mmade Onam 2023** and **Chinganilavu 2024** official group portraits.
+- **Then & Now (1991 vs 2023)**: Interactive split slider comparing the **1991 SSLC Batch** school photo and **Mmade Onam 2023** official group portrait.
 - **Teachers Tribute (ഗുരുവന്ദനം)**: Real-photo tribute moments from the 2023 Onam stage felicitation and ceremonial lamp lighting.
 - **Memory Wall (സ്മൃതിത്താളുകൾ)**: Interactive guestbook with persistent local storage.
 - **ഓർമ്മ ഈണം**: Zero-dependency Web Audio school bell and pentatonic flute synthesizer.
