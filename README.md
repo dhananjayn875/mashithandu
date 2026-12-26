@@ -1,8 +1,8 @@
 # മഷിത്തണ്ട് (Mashithandu)
 
-> **GMHHS Punkunnam 1991 SSLC Batch (Class 10) — Reunions (2017–2024) & Curated Moments**
+> **GHSS Punkunnam 1991 SSLC Batch (Class 10) — Reunions (2017–2024) & Curated Moments**
 
-A nostalgic, mobile-first digital sanctuary created for the 1991 Class 10 batch of Government Model Higher Secondary School, Punkunnam, Thrissur, Kerala.
+A nostalgic, mobile-first digital sanctuary created for the 1991 Class 10 batch of Government Higher Secondary School, Punkunnam, Thrissur, Kerala.
 
 ## 🌟 Highlights
 - **Kerala Botanical Slate Aesthetic**: Deep mashi green, kasavu gold, warm parchment, and chalkboard slate.

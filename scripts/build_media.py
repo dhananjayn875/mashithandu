@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Media Pipeline for മഷിത്തണ്ട് (Mashithandu) — GMHHS Punkunnam 1991 SSLC Batch.
+Media Pipeline for മഷിത്തണ്ട് (Mashithandu) — GHSS Punkunnam 1991 SSLC Batch.
 Reads /home/dhana/Pictures (read-only), deduplicates via SHA-256, applies
 EXIF auto-orientation & stripping via ImageMagick 7 (`magick`), generates
 web-optimized WebP tiers + OG JPEG, and writes js/media-manifest.js.
@@ -25,7 +25,7 @@ FULL_DIR = MEDIA_DIR / "full"
 OG_PATH = MEDIA_DIR / "og" / "mashithandu-og.jpg"
 MANIFEST_PATH = PROJECT_DIR / "js" / "media-manifest.js"
 
-VENUE_ML = "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം"
+VENUE_ML = "ജി.എച്ച്.എസ്.എസ് പൂങ്കുന്നം"
 MAX_TOTAL_BYTES = 250 * 1024 * 1024  # 250 MB
 MAX_FILE_BYTES = 1 * 1024 * 1024     # 1 MB
 
@@ -147,7 +147,7 @@ def build_titles(reunion: str, slug: str, category: str, is_banner: bool) -> tup
     if slug == "mg-0357":
         return (
             "സ്കൂൾ കവാടത്തിൽ 'മ്മടെ ഓണം 2023' സ്വാഗത ബാനർ",
-            "GMHHS Punkunnam School Gate — Mmade Onam 2023",
+            "GHSS Punkunnam School Gate — Mmade Onam 2023",
             "2023 സെപ്റ്റംബർ 10-ന് പൂങ്കുന്നം സ്കൂൾ പ്രധാന കവാടത്തിൽ ഓണസംഗമത്തിനായി ഒരുങ്ങിയ നിമിഷം.",
         )
     if slug == "mg-0362":
@@ -174,7 +174,7 @@ def build_titles(reunion: str, slug: str, category: str, is_banner: bool) -> tup
             return (
                 f"ചിങ്ങനിലാവ് 2024 — സ്കൂൾ മുറ്റവും പൂക്കളവും ({slug_upper})",
                 f"Chinganilavu 2024 — Campus & Pookkalam ({slug_upper})",
-                "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം സ്കൂൾ മുറ്റത്തെ അത്തപ്പൂക്കളവും കൂട്ടായ്മയും.",
+                "ജി.എച്ച്.എസ്.എസ് പൂങ്കുന്നം സ്കൂൾ മുറ്റത്തെ അത്തപ്പൂക്കളവും കൂട്ടായ്മയും.",
             )
         return (
             f"ചിങ്ങനിലാവ് 2024 — ഓണസംഗമ നിമിഷങ്ങൾ ({slug_upper})",

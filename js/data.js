@@ -1,5 +1,5 @@
 // Gallery, Reunion, Teacher Tribute, and Memory Wall Data for Mashithandu
-// GMHHS Punkunnam 1991 SSLC Batch (Class 10)
+// GHSS Punkunnam 1991 SSLC Batch (Class 10)
 // Backed by 597 curated, visually verified distinct moments in window.MEDIA_MANIFEST (2017–2024 Reunions)
 
 const REUNIONS_DATA = [
@@ -10,8 +10,8 @@ const REUNIONS_DATA = [
     title_ml: "ആദ്യ സംഗമം: മഷിത്തണ്ട് 2017",
     title_en: "1st Reunion: Mashithandu 2017",
     theme: "26 വർഷങ്ങൾക്ക് ശേഷം പ്രിയ ഗുരുനാഥന്മാർക്കൊപ്പമുള്ള ആദ്യ മഹാസംഗമം",
-    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
-    venue_en: "GMHHS Punkunnam, Thrissur",
+    venue_ml: "ജി.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
+    venue_en: "GHSS Punkunnam, Thrissur",
     date: "23 July 2017",
     attendees: "1991 SSLC Batch & Teachers",
     highlights: "ഗുരുവന്ദനം, പൊന്നാടയണിയിക്കൽ, ചരിത്രപ്രസിദ്ധമായ ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ, കലാപരിപാടികൾ",
@@ -25,8 +25,8 @@ const REUNIONS_DATA = [
     title_ml: "ഓണസംഗമം: തുമ്പപ്പൂവ് 2017",
     title_en: "Onam Reunion: Thumpappoovu 2017",
     theme: "കുടുംബാംഗങ്ങളും കുട്ടികളും ഒന്നിച്ച 2017 ഓണാഘോഷം",
-    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
-    venue_en: "GMHHS Punkunnam, Thrissur",
+    venue_ml: "ജി.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
+    venue_en: "GHSS Punkunnam, Thrissur",
     date: "24 September 2017",
     attendees: "1991 SSLC Batch & Families",
     highlights: "അത്തപ്പൂക്കളം, ചെണ്ടമേളം, ഓണക്കളികൾ, ഓട്ടമത്സരം, വാഴയിലയിലെ ഓണസദ്യ, സമ്മാനദാനം",
@@ -40,8 +40,8 @@ const REUNIONS_DATA = [
     title_ml: "8-ാം ഓണസംഗമം: ചിങ്ങനിലാവ് 2024",
     title_en: "8th Onam Reunion: Chinganilavu 2024",
     theme: "ചിങ്ങനിലാവിന്റെ കുളിരിൽ പൂങ്കുന്നം 1991 ബാച്ചിന്റെ സ്നേഹസംഗമം",
-    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
-    venue_en: "GMHHS Punkunnam, Thrissur",
+    venue_ml: "ജി.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
+    venue_en: "GHSS Punkunnam, Thrissur",
     date: "22 September 2024",
     attendees: "1991 SSLC Batch & Family",
     highlights: "ചിങ്ങനിലാവ് 2024 ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ, കലാപരിപാടികൾ, പഴയ സ്കൂൾ മുറ്റത്തെ ഒത്തുചേരൽ",
@@ -55,8 +55,8 @@ const REUNIONS_DATA = [
     title_ml: "7-ാം ഓണസംഗമം: മ്മടെ ഓണം 2023",
     title_en: "7th Onam Reunion: Mmade Onam 2023",
     theme: "മാതൃവിദ്യാലയത്തിന്റെ മുറ്റത്ത് മ്മടെ സ്വന്തം ഓണാഘോഷം",
-    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
-    venue_en: "GMHHS Punkunnam, Thrissur",
+    venue_ml: "ജി.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
+    venue_en: "GHSS Punkunnam, Thrissur",
     date: "10 September 2023",
     attendees: "1991 SSLC Batch & Teachers",
     highlights: "ഗുരുവന്ദനം, നിലവിളക്ക് തെളിയിക്കൽ, മ്മടെ ഓണം 2023 മെഗാ ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ",
@@ -88,8 +88,8 @@ const TEACHERS_DATA = [
     id: "t3",
     name_ml: "ഗുരുനാഥന്മാർക്കൊപ്പം സ്നേഹസംഗമം",
     name_en: "Batchmates & Teachers Official Gathering",
-    role_ml: "മ്മടെ ഓണം 2023 • ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
-    role_en: "Mmade Onam 2023 • GMHHS Punkunnam",
+    role_ml: "മ്മടെ ഓണം 2023 • ജി.എച്ച്.എസ്.എസ് പൂങ്കുന്നം",
+    role_en: "Mmade Onam 2023 • GHSS Punkunnam",
     quote_ml: "പഠിപ്പിച്ച പാഠങ്ങൾക്കപ്പുറം ജീവിതമൂല്യങ്ങൾ പകർന്നുനൽകിയ പ്രിയ അധ്യാപകരോടൊപ്പമുള്ള ഓർമ്മച്ചിത്രം.",
     imageKey: "2023/mg-0552.webp"
   }

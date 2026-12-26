@@ -1,5 +1,5 @@
 /**
- * MASHITHANDU (മഷിത്തണ്ട്) - GMHHS Punkunnam 1991 SSLC Batch
+ * MASHITHANDU (മഷിത്തണ്ട്) - GHSS Punkunnam 1991 SSLC Batch
  * Interactive Core Application
  */
 
@@ -263,7 +263,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Subtitle
       ctx.font = `600 ${subSize}px "Gayathri", sans-serif`;
       ctx.fillStyle = 'rgba(231, 173, 82, 0.95)';
-      ctx.fillText('GMHHS Punkunnam • 1991 SSLC Batch', canvas.width / 2, canvas.height / 2 - 2, maxTextWidth);
+      ctx.fillText('GHSS Punkunnam • 1991 SSLC Batch', canvas.width / 2, canvas.height / 2 - 2, maxTextWidth);
 
       // Interactive Hint
       ctx.font = `${hintSize}px "Outfit", sans-serif`;
@@ -837,7 +837,7 @@ document.addEventListener('DOMContentLoaded', () => {
       shareBtn.addEventListener('click', () => {
         const photo = state.filteredPhotos[state.activeLightboxIndex];
         if (!photo) return;
-        const text = encodeURIComponent(`*മഷിത്തണ്ട് - GMHHS പൂങ്കുന്നം 1991 ബാച്ച് ഓർമ്മച്ചിത്രം*\n"${photo.title_ml}" (${photo.year})\nവേദി: ${photo.venue_ml}\n\nകൂടുതൽ ചിത്രങ്ങൾ കാണാൻ മഷിത്തണ്ട് വെബ്സൈറ്റ് സന്ദർശിക്കുക!`);
+        const text = encodeURIComponent(`*മഷിത്തണ്ട് - GHSS പൂങ്കുന്നം 1991 ബാച്ച് ഓർമ്മച്ചിത്രം*\n"${photo.title_ml}" (${photo.year})\nവേദി: ${photo.venue_ml}\n\nകൂടുതൽ ചിത്രങ്ങൾ കാണാൻ മഷിത്തണ്ട് വെബ്സൈറ്റ് സന്ദർശിക്കുക!`);
         window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
       });
     }
@@ -1342,7 +1342,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const year = parseInt(document.getElementById('photoYear').value, 10);
         const category = document.getElementById('photoCategory').value;
         const reunionId = document.getElementById('photoReunionSelect').value;
-        const venueMl = document.getElementById('photoVenueMl').value.trim() || 'GMHHS Punkunnam, Thrissur';
+        const venueMl = document.getElementById('photoVenueMl').value.trim() || 'GHSS Punkunnam, Thrissur';
         const descMl = document.getElementById('photoDescMl').value.trim();
 
         if (!titleMl) {
@@ -1557,7 +1557,7 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         const totalPhotos = state.allPhotos.length || 91;
         const siteUrl = 'https://dhananjayn875.github.io/mashithandu/';
-        const msg = encodeURIComponent(`*മഷിത്തണ്ട് (Mashithandu) - GMHHS പൂങ്കുന്നം 1991 SSLC ബാച്ച്*\n2023 മ്മടെ ഓണം, 2024 ചിങ്ങനിലാവ് സംഗമങ്ങളിലെ ${totalPhotos.toLocaleString('en-US')} ഓർമ്മച്ചിത്രങ്ങളും സ്മൃതിത്താളുകളും ഇവിടെ കാണാം!\n\nസന്ദർശിക്കൂ: ${siteUrl}`);
+        const msg = encodeURIComponent(`*മഷിത്തണ്ട് (Mashithandu) - GHSS പൂങ്കുന്നം 1991 SSLC ബാച്ച്*\n2023 മ്മടെ ഓണം, 2024 ചിങ്ങനിലാവ് സംഗമങ്ങളിലെ ${totalPhotos.toLocaleString('en-US')} ഓർമ്മച്ചിത്രങ്ങളും സ്മൃതിത്താളുകളും ഇവിടെ കാണാം!\n\nസന്ദർശിക്കൂ: ${siteUrl}`);
         window.open(`https://api.whatsapp.com/send?text=${msg}`, '_blank');
       });
     });
@@ -1601,6 +1601,6 @@ function escapeXml(str) {
 function getSvgFallback(title, year) {
   const safeTitle = escapeXml(title || 'ഓർമ്മച്ചിത്രം');
   const safeYear = escapeXml(year || '1991');
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><rect width="600" height="450" fill="#1b4a32"/><rect x="20" y="20" width="560" height="410" fill="#232c26" rx="12" stroke="#c68a35" stroke-width="2"/><circle cx="300" cy="180" r="48" fill="#1b4a32" stroke="#64b787" stroke-width="2"/><path d="M300 150 C290 170 300 190 300 210 M290 170 C310 175 315 190 300 200" stroke="#a2dba9" stroke-width="3" fill="none"/><text x="300" y="260" font-family="sans-serif" font-size="20" font-weight="bold" fill="#f7f7f2" text-anchor="middle">${safeTitle}</text><text x="300" y="295" font-family="sans-serif" font-size="14" fill="#e7ad52" text-anchor="middle">GMHHS പൂങ്കുന്നം • ${safeYear}</text><text x="300" y="325" font-family="sans-serif" font-size="12" fill="#a2dba9" text-anchor="middle">മഷിത്തണ്ട് സ്മൃതി ശേഖരം</text></svg>`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="450" viewBox="0 0 600 450"><rect width="600" height="450" fill="#1b4a32"/><rect x="20" y="20" width="560" height="410" fill="#232c26" rx="12" stroke="#c68a35" stroke-width="2"/><circle cx="300" cy="180" r="48" fill="#1b4a32" stroke="#64b787" stroke-width="2"/><path d="M300 150 C290 170 300 190 300 210 M290 170 C310 175 315 190 300 200" stroke="#a2dba9" stroke-width="3" fill="none"/><text x="300" y="260" font-family="sans-serif" font-size="20" font-weight="bold" fill="#f7f7f2" text-anchor="middle">${safeTitle}</text><text x="300" y="295" font-family="sans-serif" font-size="14" fill="#e7ad52" text-anchor="middle">GHSS പൂങ്കുന്നം • ${safeYear}</text><text x="300" y="325" font-family="sans-serif" font-size="12" fill="#a2dba9" text-anchor="middle">മഷിത്തണ്ട് സ്മൃതി ശേഖരം</text></svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
