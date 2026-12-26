@@ -953,7 +953,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     container.setAttribute('tabindex', '0');
     container.setAttribute('role', 'slider');
-    container.setAttribute('aria-label', 'Compare 1991 SSLC Batch and 2023 Mmade Onam');
+    container.setAttribute('aria-label', 'Compare 1991 SSLC Batch and 2017 First Reunion');
     container.setAttribute('aria-valuemin', '5');
     container.setAttribute('aria-valuemax', '95');
     container.setAttribute('aria-valuenow', '50');

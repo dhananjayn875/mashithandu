@@ -1,8 +1,38 @@
 // Gallery, Reunion, Teacher Tribute, and Memory Wall Data for Mashithandu
 // GMHHS Punkunnam 1991 SSLC Batch (Class 10)
-// Backed by 419 curated, visually verified distinct moments in window.MEDIA_MANIFEST (2023–2024 Onam Reunions)
+// Backed by 597 curated, visually verified distinct moments in window.MEDIA_MANIFEST (2017–2024 Reunions)
 
 const REUNIONS_DATA = [
+  {
+    id: "r1",
+    edition: 1,
+    year: 2017,
+    title_ml: "ആദ്യ സംഗമം: മഷിത്തണ്ട് 2017",
+    title_en: "1st Reunion: Mashithandu 2017",
+    theme: "26 വർഷങ്ങൾക്ക് ശേഷം പ്രിയ ഗുരുനാഥന്മാർക്കൊപ്പമുള്ള ആദ്യ മഹാസംഗമം",
+    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
+    venue_en: "GMHHS Punkunnam, Thrissur",
+    date: "23 July 2017",
+    attendees: "1991 SSLC Batch & Teachers",
+    highlights: "ഗുരുവന്ദനം, പൊന്നാടയണിയിക്കൽ, ചരിത്രപ്രസിദ്ധമായ ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ, കലാപരിപാടികൾ",
+    count: 103,
+    coverKey: "2017/group-july-2017.webp"
+  },
+  {
+    id: "r2",
+    edition: 2,
+    year: 2017,
+    title_ml: "ഓണസംഗമം: തുമ്പപ്പൂവ് 2017",
+    title_en: "Onam Reunion: Thumpappoovu 2017",
+    theme: "കുടുംബാംഗങ്ങളും കുട്ടികളും ഒന്നിച്ച 2017 ഓണാഘോഷം",
+    venue_ml: "ജി.എം.എച്ച്.എസ്.എസ് പൂങ്കുന്നം, തൃശ്ശൂർ",
+    venue_en: "GMHHS Punkunnam, Thrissur",
+    date: "24 September 2017",
+    attendees: "1991 SSLC Batch & Families",
+    highlights: "അത്തപ്പൂക്കളം, ചെണ്ടമേളം, ഓണക്കളികൾ, ഓട്ടമത്സരം, വാഴയിലയിലെ ഓണസദ്യ, സമ്മാനദാനം",
+    count: 75,
+    coverKey: "2017/sep-img-9571.webp"
+  },
   {
     id: "r8",
     edition: 8,
