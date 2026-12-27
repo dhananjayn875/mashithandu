@@ -954,12 +954,12 @@ document.addEventListener('DOMContentLoaded', () => {
     container.setAttribute('tabindex', '0');
     container.setAttribute('role', 'slider');
     container.setAttribute('aria-label', 'Compare 1991 SSLC Batch and 2017 First Reunion');
-    container.setAttribute('aria-valuemin', '5');
-    container.setAttribute('aria-valuemax', '95');
+    container.setAttribute('aria-valuemin', '0');
+    container.setAttribute('aria-valuemax', '100');
     container.setAttribute('aria-valuenow', '50');
 
     function applyPct(pct) {
-      const clamped = Math.max(5, Math.min(95, pct));
+      const clamped = Math.max(0, Math.min(100, pct));
       currentPct = clamped;
       container.style.setProperty('--compare-pos', `${clamped}%`);
       handle.style.left = `${clamped}%`;
