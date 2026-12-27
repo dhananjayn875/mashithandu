@@ -1,6 +1,6 @@
 // Gallery, Reunion, Teacher Tribute, and Memory Wall Data for Mashithandu
 // GHSS Punkunnam 1991 SSLC Batch (Class 10)
-// Backed by 597 curated, visually verified distinct moments in window.MEDIA_MANIFEST (2017–2024 Reunions)
+// Backed by 591 curated, visually verified distinct moments in window.MEDIA_MANIFEST (2017–2024 Reunions)
 
 const REUNIONS_DATA = [
   {
@@ -15,7 +15,7 @@ const REUNIONS_DATA = [
     date: "23 July 2017",
     attendees: "1991 SSLC Batch & Teachers",
     highlights: "ഗുരുവന്ദനം, പൊന്നാടയണിയിക്കൽ, ചരിത്രപ്രസിദ്ധമായ ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ, കലാപരിപാടികൾ",
-    count: 103,
+    count: 98,
     coverKey: "2017/group-july-2017.webp"
   },
   {
@@ -45,7 +45,7 @@ const REUNIONS_DATA = [
     date: "22 September 2024",
     attendees: "1991 SSLC Batch & Family",
     highlights: "ചിങ്ങനിലാവ് 2024 ഗ്രൂപ്പ് ഫോട്ടോ, ഓണസദ്യ, കലാപരിപാടികൾ, പഴയ സ്കൂൾ മുറ്റത്തെ ഒത്തുചേരൽ",
-    count: 323,
+    count: 322,
     coverKey: "2024/1b1a9036.webp"
   },
   {

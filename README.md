@@ -6,8 +6,8 @@ A nostalgic, mobile-first digital sanctuary created for the 1991 Class 10 batch 
 
 ## 🌟 Highlights
 - **Kerala Botanical Slate Aesthetic**: Deep mashi green, kasavu gold, warm parchment, and chalkboard slate.
-- **Reunions Timeline (2017–2024)**: Milestone cards covering **1st Reunion: Mashithandu 2017** (23 July 2017, 103 curated moments), **Onam Reunion: Thumpappoovu 2017** (24 September 2017, 75 curated moments), **7th Onam Reunion: Mmade Onam 2023** (10 September 2023, 96 curated moments), and **8th Onam Reunion: Chinganilavu 2024** (22 September 2024, 323 curated moments) with 1-tap gallery filtering.
-- **Curated Gallery (597 Distinct Moments)**: Oldest-first ordering puts the precious 2017 memories right at the top. Visually inspected across all source folders and clusters to avoid burst repeats, solos, and blurry shots. Supports 48-photo progressive pagination, masonry/grid modes, filters, live search, and touch-swipe lightbox.
+- **Reunions Timeline (2017–2024)**: Milestone cards covering **1st Reunion: Mashithandu 2017** (23 July 2017, 98 curated moments), **Onam Reunion: Thumpappoovu 2017** (24 September 2017, 75 curated moments), **7th Onam Reunion: Mmade Onam 2023** (10 September 2023, 96 curated moments), and **8th Onam Reunion: Chinganilavu 2024** (22 September 2024, 322 curated moments) with 1-tap gallery filtering.
+- **Curated Gallery (591 Distinct Moments)**: Oldest-first ordering puts the precious 2017 memories right at the top. Visually inspected across all source folders and clusters to avoid burst repeats, solos, and blurry shots. Supports 48-photo progressive pagination, masonry/grid modes, filters, live search, and touch-swipe lightbox.
 - **Then & Now (1991 vs 2017)**: Interactive split slider comparing the **1991 SSLC Batch** school photo and the sharp **23 July 2017 First Reunion** group photo.
 - **Teachers Tribute (ഗുരുവന്ദനം)**: Real-photo tribute moments from the 2023 Onam stage felicitation and ceremonial lamp lighting.
 - **Memory Wall (സ്മൃതിത്താളുകൾ)**: Interactive guestbook with persistent local storage.
