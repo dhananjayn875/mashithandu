@@ -721,11 +721,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const nextStep = Math.min(PAGE_SIZE, remaining);
 
       pagination.innerHTML = `
-        <div class="pagination-status">Showing ${shown.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} photos</div>
+        <div class="pagination-status">${shown < total && state.currentCategory === 'all' && state.currentReunionFilter === 'all' && !state.searchQuery && shown === PAGE_SIZE ? `Showing ${shown} unique highlights of ${total.toLocaleString('en-US')} photos — expand below for more shots &amp; angles` : `Showing ${shown.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} photos`}</div>
         ${remaining > 0 ? `
           <div class="pagination-actions">
             <button id="btnLoadMorePhotos" type="button" class="btn-primary btn-load-more">
-              <span>Load More Photos (+${nextStep})</span>
+              <span>View More Shots &amp; Angles (+${nextStep})</span>
             </button>
             <button id="btnShowAllPhotos" type="button" class="btn-secondary btn-show-all">
               <span>Show All Remaining (${remaining.toLocaleString('en-US')})</span>
