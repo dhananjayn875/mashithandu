@@ -764,8 +764,14 @@ button {
 
 .slate-canvas-wrapper.hero-photo-frame {
   height: auto;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1600 / 539;
   touch-action: auto;
+  background: #161412;
+}
+
+.slate-canvas-wrapper.hero-photo-frame .slate-revealed-img {
+  object-fit: contain;
+  object-position: center center;
 }
 
 /* Underlying secret photo that is revealed when wiping */
@@ -2525,7 +2531,7 @@ body.modal-open .floating-whatsapp {
   }
   .slate-canvas-wrapper.hero-photo-frame {
     height: auto;
-    aspect-ratio: 3 / 2;
+    aspect-ratio: 1600 / 539;
   }
   .btn-lightbox-nav {
     width: 30px;

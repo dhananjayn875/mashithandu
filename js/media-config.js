@@ -10,7 +10,7 @@ window.MEDIA_CONFIG = {
     og: 'og'
   },
   slots: {
-    heroSlateReveal: '2024/1b1a9036.webp',
+    heroSlateReveal: '1991/batch-1991.webp',
     thenBefore: '1991/batch-1991.webp',
     thenAfter: '2017/group-july-2017.webp',
     teachersLamp: '2023/mg-0423.webp',
