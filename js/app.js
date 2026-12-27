@@ -467,55 +467,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function filterByReunion(reunionId) {
     state.currentCategory = 'all';
-    state.currentReunionFilter = reunionId;
+    state.currentReunionFilter = reunionId === 'all' ? 'all' : reunionId;
     state.searchQuery = '';
     state.visibleCount = PAGE_SIZE;
 
     const searchInput = document.getElementById('gallerySearch');
     if (searchInput) searchInput.value = '';
 
-    // Update Dropdown UI
     const dropdown = document.getElementById('reunionSelect');
-    if (dropdown) dropdown.value = reunionId;
+    if (dropdown) dropdown.value = state.currentReunionFilter;
 
-    // Activate matching r8/r7 chip (or all if not present)
-    syncFilterChipHighlight(reunionId);
-
+    syncFilterChipHighlight(state.currentReunionFilter);
     applyFilters();
 
-    // Scroll smoothly to gallery
     const gallerySec = document.getElementById('gallery');
     if (gallerySec) {
       gallerySec.scrollIntoView({ behavior: 'smooth' });
     }
-
-    const rInfo = (typeof REUNIONS_DATA !== 'undefined' ? REUNIONS_DATA : []).find(r => r.id === reunionId);
-    if (rInfo) {
-      showToast(`${rInfo.edition}${getOrdinalSuffix(rInfo.edition)} Reunion (${rInfo.year}) selected!`);
-    }
   }
 
   /* ==========================================================================
-     Photo Gallery Engine (Curated Unique Moments + Paginated Rendering)
+     Photo Gallery Engine (4 Event Folders + Clean Caption-Free Photos)
      ========================================================================== */
   function initGallery() {
     const reunions = typeof REUNIONS_DATA !== 'undefined' ? REUNIONS_DATA : [];
+    const REUNION_IDS = new Set(reunions.map(r => r.id));
 
     // Populate Reunion Dropdown Options
     const select = document.getElementById('reunionSelect');
     if (select) {
       select.innerHTML = `
-        <option value="all">All Reunions (2023–2024)</option>
-        ${reunions.map(r => `<option value="${escapeHtml(r.id)}">${r.edition}${getOrdinalSuffix(r.edition)} Reunion (${r.year}) - ${escapeHtml(r.title_ml)}</option>`).join('')}
+        <option value="all">All Folders (2017–2024)</option>
+        ${reunions.map(r => `<option value="${escapeHtml(r.id)}">${escapeHtml(r.title_en)} (${r.count})</option>`).join('')}
       `;
       select.addEventListener('change', (e) => {
         state.currentReunionFilter = e.target.value;
-        if (state.currentCategory === 'r8' || state.currentCategory === 'r7') {
-          state.currentCategory = 'all';
-        }
-        if (state.currentCategory === 'all') {
-          syncFilterChipHighlight(state.currentReunionFilter === 'all' ? 'all' : state.currentReunionFilter);
-        }
+        state.currentCategory = 'all';
+        syncFilterChipHighlight(state.currentReunionFilter);
         state.visibleCount = PAGE_SIZE;
         applyFilters();
       });
@@ -531,7 +519,7 @@ document.addEventListener('DOMContentLoaded', () => {
         document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
         chip.classList.add('active');
 
-        if (cat === 'r8' || cat === 'r7') {
+        if (REUNION_IDS.has(cat)) {
           state.currentReunionFilter = cat;
           state.currentCategory = 'all';
           if (select) select.value = cat;
@@ -544,6 +532,22 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         state.visibleCount = PAGE_SIZE;
+        applyFilters();
+      });
+    }
+
+    // Back to Folders button
+    const btnBack = document.getElementById('btnBackToFolders');
+    if (btnBack) {
+      btnBack.addEventListener('click', () => {
+        state.currentReunionFilter = 'all';
+        state.currentCategory = 'all';
+        state.searchQuery = '';
+        state.visibleCount = PAGE_SIZE;
+        const searchInput = document.getElementById('gallerySearch');
+        if (searchInput) searchInput.value = '';
+        if (select) select.value = 'all';
+        syncFilterChipHighlight('all');
         applyFilters();
       });
     }
@@ -638,13 +642,78 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderGallery() {
     const grid = document.getElementById('galleryGrid');
     const countBadge = document.getElementById('galleryCountBadge');
+    const folderHeader = document.getElementById('folderHeader');
+    const folderTitle = document.getElementById('folderTitle');
+    const folderMeta = document.getElementById('folderMeta');
+    const toolbar = document.querySelector('.gallery-toolbar');
     if (!grid) return;
 
-    const total = state.filteredPhotos.length;
     const pagination = getPaginationContainer(grid);
+    const reunions = typeof REUNIONS_DATA !== 'undefined' ? REUNIONS_DATA : [];
+    const showingFolders = state.currentReunionFilter === 'all' && state.currentCategory === 'all' && !state.searchQuery;
+
+    // 4 Event Folders Landing View
+    if (showingFolders) {
+      grid.classList.add('folders-view');
+      grid.classList.remove('masonry-view');
+      if (folderHeader) folderHeader.style.display = 'none';
+      if (toolbar) toolbar.style.display = 'none';
+      if (pagination) pagination.innerHTML = '';
+
+      grid.innerHTML = reunions.map(r => {
+        const coverUrl = resolvePhotoUrl({ path: r.coverKey }, 'full');
+        const count = state.allPhotos.filter(p => p.reunion === r.id).length;
+        return `
+          <button type="button" class="event-folder-card" data-folder="${escapeHtml(r.id)}">
+            <div class="folder-tab" aria-hidden="true"></div>
+            <div class="folder-cover-wrap">
+              <img class="folder-cover-img" src="${escapeHtml(coverUrl)}" alt="${escapeHtml(r.title_en)}" loading="lazy" />
+              <div class="folder-cover-scrim"></div>
+              <span class="folder-count-pill">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                ${count} Photos
+              </span>
+            </div>
+            <div class="folder-info">
+              <h3 class="folder-title">${escapeHtml(r.title_en)}</h3>
+              <p class="folder-date">${escapeHtml(r.date)}</p>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.event-folder-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const rid = card.getAttribute('data-folder');
+          state.currentReunionFilter = rid;
+          state.currentCategory = 'all';
+          state.visibleCount = PAGE_SIZE;
+          const select = document.getElementById('reunionSelect');
+          if (select) select.value = rid;
+          syncFilterChipHighlight(rid);
+          applyFilters();
+          const sec = document.getElementById('gallery');
+          if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+      return;
+    }
+
+    // Inside Selected Event Folder (clean caption-free photo grid)
+    grid.classList.remove('folders-view');
+    if (state.viewMode === 'masonry') grid.classList.add('masonry-view');
+    if (toolbar) toolbar.style.display = '';
+    const activeReunion = reunions.find(r => r.id === state.currentReunionFilter);
+    if (folderHeader) {
+      folderHeader.style.display = 'flex';
+      if (folderTitle) folderTitle.textContent = activeReunion ? activeReunion.title_en : 'Photos';
+      if (folderMeta) folderMeta.textContent = activeReunion ? `${activeReunion.date} • ${state.filteredPhotos.length} Photos` : `${state.filteredPhotos.length} Photos`;
+    }
+
+    const total = state.filteredPhotos.length;
 
     if (countBadge) {
-      countBadge.textContent = `${total.toLocaleString('en-US')} Photos Available`;
+      countBadge.textContent = `${total.toLocaleString('en-US')} Photos`;
     }
 
     if (total === 0) {
@@ -653,8 +722,7 @@ document.addEventListener('DOMContentLoaded', () => {
         <div class="gallery-empty">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
           <h3 class="gallery-empty-title">No photos found</h3>
-          <p class="gallery-empty-desc">Try searching with another word or reset filters.</p>
-          <button id="btnResetFilters" style="margin-top: 1rem;" class="btn-primary">Reset Filters</button>
+          <button id="btnResetFilters" style="margin-top: 1rem;" class="btn-primary">Back to Folders</button>
         </div>
       `;
       const btnReset = document.getElementById('btnResetFilters');
@@ -679,27 +747,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     grid.innerHTML = visiblePhotos.map((photo, index) => {
       const aspectClass = photo.aspect === 'portrait' ? 'aspect-portrait' : (photo.aspect === 'square' ? 'aspect-square' : 'aspect-landscape');
-      const catLabel = getCategoryDisplayName(photo.category);
       const thumbUrl = resolvePhotoUrl(photo, 'thumb');
       return `
-        <div class="gallery-item ${aspectClass}" data-index="${index}">
+        <div class="gallery-item gallery-item-clean ${aspectClass}" data-index="${index}">
           <div class="gallery-img-wrap">
-            <img class="gallery-img" src="${escapeHtml(thumbUrl)}" alt="${escapeHtml(photo.title_ml)}" data-year="${escapeHtml(photo.year)}" loading="lazy" onerror="this.onerror=null;this.src=getSvgFallback(this.alt, this.dataset.year)" />
-            <div class="gallery-item-badges">
-              <span class="item-badge-year">${escapeHtml(photo.year)}</span>
-              <span class="item-badge-cat">${escapeHtml(catLabel)}</span>
-            </div>
+            <img class="gallery-img" src="${escapeHtml(thumbUrl)}" alt="" data-year="${escapeHtml(photo.year)}" loading="lazy" onerror="this.onerror=null;this.src=getSvgFallback('Mashithandu', this.dataset.year)" />
             <div class="gallery-item-overlay">
               <span class="btn-item-expand" title="View Photo">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
               </span>
-            </div>
-          </div>
-          <div class="gallery-item-content">
-            <h4 class="gallery-item-title">${escapeHtml(photo.title_ml)}</h4>
-            <div class="gallery-item-venue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <span>${escapeHtml(photo.venue_ml || 'Thrissur')}${photo.date ? ` • ${escapeHtml(photo.date)}` : ''}</span>
             </div>
           </div>
         </div>
@@ -721,14 +777,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const nextStep = Math.min(PAGE_SIZE, remaining);
 
       pagination.innerHTML = `
-        <div class="pagination-status">${shown < total && state.currentCategory === 'all' && state.currentReunionFilter === 'all' && !state.searchQuery && shown === PAGE_SIZE ? `Showing ${shown} unique highlights of ${total.toLocaleString('en-US')} photos — expand below for more shots &amp; angles` : `Showing ${shown.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} photos`}</div>
+        <div class="pagination-status">Showing ${shown.toLocaleString('en-US')} of ${total.toLocaleString('en-US')} photos</div>
         ${remaining > 0 ? `
           <div class="pagination-actions">
             <button id="btnLoadMorePhotos" type="button" class="btn-primary btn-load-more">
-              <span>View More Shots &amp; Angles (+${nextStep})</span>
+              <span>Load More (+${nextStep})</span>
             </button>
             <button id="btnShowAllPhotos" type="button" class="btn-secondary btn-show-all">
-              <span>Show All Remaining (${remaining.toLocaleString('en-US')})</span>
+              <span>Show All (${remaining.toLocaleString('en-US')})</span>
             </button>
           </div>
         ` : ''}
@@ -928,14 +984,11 @@ document.addEventListener('DOMContentLoaded', () => {
       counter.textContent = `${(state.activeLightboxIndex + 1).toLocaleString('en-US')} / ${state.filteredPhotos.length.toLocaleString('en-US')}`;
     }
 
-    if (title) title.textContent = photo.title_ml;
-    if (venue) {
-      const venueText = `${photo.venue_ml || 'Thrissur'}${photo.date ? ` • ${photo.date}` : ''}`;
-      venue.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> <span><strong>Venue:</strong> ${escapeHtml(venueText)}</span>`;
-    }
-    if (desc) desc.textContent = photo.desc_ml || '';
+    if (title) title.textContent = '';
+    if (venue) venue.innerHTML = '';
+    if (desc) desc.textContent = '';
     if (yearBadge) yearBadge.textContent = photo.year;
-    if (catBadge) catBadge.textContent = getCategoryDisplayName(photo.category);
+    if (catBadge) catBadge.textContent = '';
   }
 
   /* ==========================================================================
